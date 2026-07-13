@@ -112,21 +112,20 @@ class PlayerControlsOverlay extends HookWidget {
             top: 24,
             child: Row(
               children: [
-                ChannelIdentity(
-                  channel: channel,
-                  channelIndex: channelIndex,
-                ),
+                ChannelIdentity(channel: channel, channelIndex: channelIndex),
                 const Spacer(),
                 GlassButton.custom(
                   useOwnLayer: true,
                   width: 88,
                   height: 44,
+                  shape: const LiquidRoundedSuperellipse(borderRadius: 44),
+                  quality: GlassQuality.premium,
                   onTap: onExit,
                   child: const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(CupertinoIcons.xmark, size: 17),
-                      SizedBox(width: 6),
+                      Icon(CupertinoIcons.xmark, size: 18),
+                      SizedBox(width: 8),
                       Text('退出'),
                     ],
                   ),
@@ -185,8 +184,7 @@ class PlayerControlsOverlay extends HookWidget {
                       value: volume.clamp(0, 100).toDouble(),
                       min: 0,
                       max: 100,
-                      onChangeStart: (value) =>
-                          showControls(keepVisible: true),
+                      onChangeStart: (value) => showControls(keepVisible: true),
                       onChanged: onVolumeChanged,
                       onChangeEnd: (value) => showControls(),
                     ),
@@ -457,9 +455,8 @@ class PlayerSettingsPanel extends StatelessWidget {
               GlassSegment(label: '填充'),
             ],
             selectedIndex: videoFit == BoxFit.contain ? 0 : 1,
-            onSegmentSelected: (index) => onVideoFitChanged(
-              index == 0 ? BoxFit.contain : BoxFit.cover,
-            ),
+            onSegmentSelected: (index) =>
+                onVideoFitChanged(index == 0 ? BoxFit.contain : BoxFit.cover),
           ),
         ],
       ),
