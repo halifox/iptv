@@ -251,35 +251,15 @@ class ChannelIdentity extends StatelessWidget {
     return GlassContainer(
       useOwnLayer: true,
       height: 44,
-      padding: const EdgeInsets.only(left: 8, right: 18),
+      padding: .symmetric(horizontal: 16),
       quality: .premium,
+      alignment: .center,
       shape: const LiquidRoundedSuperellipse(borderRadius: 44),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 4,
-        children: [
-          SizedBox(
-            height: 32,
-            width: 32,
-            child: Center(
-              child: Text(
-                '${channelIndex + 1}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ),
-          Text(
-            channel.name,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-          ),
-        ],
+      child: Text(
+        "${(channelIndex + 1).toString().padLeft(3, '0')} ${channel.name}",
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
       ),
     );
   }
@@ -299,6 +279,19 @@ class ChannelListPanel extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    const tileHeight = 48.0;
+    const indicatorInset = 2.0;
+    final initialScrollOffset = (channelIndex * tileHeight - tileHeight * 2)
+        .clamp(0.0, double.infinity)
+        .toDouble();
+    final scrollController = useScrollController(
+      initialScrollOffset: initialScrollOffset,
+    );
+    final hasSelection = channelIndex >= 0 && channelIndex < channels.length;
+    final labelColor =
+        CupertinoTheme.of(context).textTheme.textStyle.color ??
+        CupertinoColors.label;
+
     return GlassContainer(
       useOwnLayer: true,
       width: 200,
@@ -319,20 +312,79 @@ class ChannelListPanel extends HookWidget {
           ).createShader(bounds);
         },
         blendMode: BlendMode.dstIn,
-        child: ListView.builder(
-          padding: const EdgeInsets.all(4),
-          itemCount: channels.length,
-          itemBuilder: (context, index) {
-            final channel = channels[index];
-            return GlassListTile(
-              title: Text(
-                "#${(index + 1).toString().padLeft(3, '0')} ${channel.name}",
+        child: Stack(
+          children: [
+            if (hasSelection)
+              TweenAnimationBuilder<double>(
+                tween: Tween<double>(
+                  begin: channelIndex.toDouble(),
+                  end: channelIndex.toDouble(),
+                ),
+                duration: const Duration(milliseconds: 420),
+                curve: Curves.easeOutBack,
+                child: const GlassContainer(
+                  useOwnLayer: true,
+                  quality: .premium,
+                  height: tileHeight - indicatorInset * 2,
+                  shape: LiquidRoundedSuperellipse(borderRadius: 14),
+                  settings: LiquidGlassSettings(
+                    glassColor: Color(0x18FFFFFF),
+                    thickness: 24,
+                    blur: 3,
+                    chromaticAberration: 0.08,
+                    lightIntensity: 0.8,
+                    ambientRim: 0.12,
+                  ),
+                ),
+                builder: (context, animatedIndex, child) {
+                  return AnimatedBuilder(
+                    animation: scrollController,
+                    child: child,
+                    builder: (context, child) {
+                      final scrollOffset = scrollController.hasClients
+                          ? scrollController.offset
+                          : initialScrollOffset;
+                      return Positioned(
+                        left: 6,
+                        right: 6,
+                        top:
+                            4 +
+                            animatedIndex * tileHeight +
+                            indicatorInset -
+                            scrollOffset,
+                        child: IgnorePointer(child: child),
+                      );
+                    },
+                  );
+                },
               ),
-              onTap: () {
-                onSelected(index);
+            ListView.builder(
+              controller: scrollController,
+              padding: const EdgeInsets.all(4),
+              itemExtent: tileHeight,
+              itemCount: channels.length,
+              itemBuilder: (context, index) {
+                final channel = channels[index];
+                final selected = index == channelIndex;
+                return Semantics(
+                  selected: selected,
+                  child: GlassListTile(
+                    title: Text(
+                      "#${(index + 1).toString().padLeft(3, '0')} ${channel.name}",
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    titleStyle: TextStyle(
+                      color: labelColor,
+                      fontSize: 16,
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                    ),
+                    onTap: () => onSelected(index),
+                  ),
+                );
               },
-            );
-          },
+            ),
+          ],
         ),
       ),
     );
