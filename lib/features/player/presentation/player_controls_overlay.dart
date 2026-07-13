@@ -212,9 +212,9 @@ class PlayerControlsOverlay extends HookWidget {
             ),
           if (activePanel.value == PlayerControlPanel.channels)
             Positioned(
-              top: 12,
-              right: 12,
-              bottom: 12,
+              top: 16,
+              right: 16,
+              bottom: 16,
               child: ChannelListPanel(
                 channels: channels,
                 channelIndex: channelIndex,
@@ -295,7 +295,7 @@ class ChannelListPanel extends HookWidget {
     return GlassContainer(
       useOwnLayer: true,
       width: 200,
-      quality: .premium,
+      quality: .minimal,
       shape: const LiquidRoundedSuperellipse(borderRadius: 26),
       child: ShaderMask(
         shaderCallback: (Rect bounds) {
