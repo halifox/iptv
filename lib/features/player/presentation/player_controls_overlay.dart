@@ -304,8 +304,10 @@ class ChannelListPanel extends HookWidget {
         itemCount: channels.length,
         itemBuilder: (context, index) {
           final channel = channels[index];
-          return GlassListTile.standalone(
-            title: Text("#${index + 1} ${channel.name}"),
+          return GlassListTile(
+            title: Text(
+              "#${(index + 1).toString().padLeft(3, '0')} ${channel.name}",
+            ),
             onTap: () {
               onSelected(index);
             },
