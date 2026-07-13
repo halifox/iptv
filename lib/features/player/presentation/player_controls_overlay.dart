@@ -251,7 +251,7 @@ class ChannelIdentity extends StatelessWidget {
     return GlassContainer(
       useOwnLayer: true,
       height: 44,
-      padding: .symmetric(horizontal: 16), 
+      padding: .symmetric(horizontal: 16),
       quality: .premium,
       alignment: .center,
       shape: const LiquidRoundedSuperellipse(borderRadius: 44),
@@ -346,7 +346,7 @@ class ChannelListPanel extends HookWidget {
                         color: const Color(0x70FFFFFF),
                         width: 1,
                       ),
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(26),
                     ),
                   ),
                 ),
@@ -393,13 +393,6 @@ class ChannelListPanel extends HookWidget {
                       fontSize: 16,
                       fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                     ),
-                    trailing: selected
-                        ? const Icon(
-                            CupertinoIcons.checkmark,
-                            color: CupertinoColors.white,
-                            size: 16,
-                          )
-                        : null,
                     onTap: () => onSelected(index),
                   ),
                 );
