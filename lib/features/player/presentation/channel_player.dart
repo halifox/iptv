@@ -102,7 +102,13 @@ class ChannelPlayer extends HookWidget {
                 resumeUponEnteringForegroundMode: true,
               ),
               if (buffering)
-                const Center(child: CupertinoActivityIndicator(radius: 16)),
+                const Center(
+                  child: GlassProgressIndicator.circular(
+                    useOwnLayer: true,
+                    size: 32,
+                    strokeWidth: 3,
+                  ),
+                ),
               if (showChannelHint.value)
                 Positioned(
                   left: 24,

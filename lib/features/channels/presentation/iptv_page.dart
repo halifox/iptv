@@ -21,7 +21,12 @@ class IptvPage extends HookConsumerWidget {
       body: channelsAsync.when(
         loading: () => const ColoredBox(
           color: CupertinoColors.black,
-          child: Center(child: CupertinoActivityIndicator()),
+          child: Center(
+            child: GlassProgressIndicator.circular(
+              useOwnLayer: true,
+              size: 28,
+            ),
+          ),
         ),
         error: (error, stackTrace) => FullScreenLoadError(
           message: error.toString(),
