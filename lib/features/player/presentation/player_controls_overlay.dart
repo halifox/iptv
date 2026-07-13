@@ -102,7 +102,8 @@ class PlayerControlsOverlay extends HookWidget {
           behavior: HitTestBehavior.opaque,
           onTap: handleBackgroundTap,
         ),
-        if (showChannelHint.value || controlsVisible.value)
+        if ((showChannelHint.value || controlsVisible.value) &&
+            activePanel.value == null)
           Positioned(
             left: 24,
             top: 24,
@@ -112,14 +113,15 @@ class PlayerControlsOverlay extends HookWidget {
             ),
           ),
         if (controlsVisible.value) ...[
-          Positioned(
-            right: 24,
-            top: 24,
-            child: GlassIconButton(
-              icon: const Icon(CupertinoIcons.xmark),
-              onPressed: onExit,
+          if (activePanel.value == null)
+            Positioned(
+              right: 24,
+              top: 24,
+              child: GlassIconButton(
+                icon: const Icon(CupertinoIcons.xmark),
+                onPressed: onExit,
+              ),
             ),
-          ),
           if (activePanel.value == null)
             Positioned(
               left: 24,
