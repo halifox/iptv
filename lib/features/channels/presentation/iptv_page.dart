@@ -28,13 +28,6 @@ class IptvPage extends HookConsumerWidget {
           onRetry: () => ref.invalidate(channelListProvider),
         ),
         data: (channels) {
-          if (channels.isEmpty) {
-            return const ColoredBox(
-              color: CupertinoColors.black,
-              child: Center(child: Text('channels.m3u 中没有可播放频道')),
-            );
-          }
-
           final channel = findSelectedChannel(
             channels: channels,
             channelId: preferences.channelId,
@@ -66,8 +59,9 @@ IptvChannel findSelectedChannel({
   required List<IptvChannel> channels,
   required String? channelId,
 }) {
+  final selectedChannelId = channelId ?? '';
   for (final channel in channels) {
-    if (channel.id == channelId) {
+    if (channel.id == selectedChannelId) {
       return channel;
     }
   }
