@@ -5,7 +5,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:iptv/features/channels/domain/iptv_channel.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
-enum PlayerControlPanel { channels, settings }
+enum PlayerOverlayState { channelHint, hidden, controls, channels, settings }
 
 class PlayerControlsOverlay extends HookWidget {
   const PlayerControlsOverlay({
@@ -41,21 +41,17 @@ class PlayerControlsOverlay extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final showChannelHint = useState(true);
-    final controlsVisible = useState(false);
-    final activePanel = useState<PlayerControlPanel?>(null);
+    final overlayState = useState(PlayerOverlayState.channelHint);
     final controlsTimer = useRef<Timer?>(null);
 
     void hideControls() {
       controlsTimer.value?.cancel();
-      activePanel.value = null;
-      controlsVisible.value = false;
+      overlayState.value = PlayerOverlayState.hidden;
     }
 
     void showControls({bool keepVisible = false}) {
       controlsTimer.value?.cancel();
-      showChannelHint.value = false;
-      controlsVisible.value = true;
+      overlayState.value = PlayerOverlayState.controls;
       if (!keepVisible) {
         controlsTimer.value = Timer(const Duration(seconds: 60), () {
           if (context.mounted) {
@@ -65,25 +61,32 @@ class PlayerControlsOverlay extends HookWidget {
       }
     }
 
-    void openPanel({required PlayerControlPanel panel}) {
-      showControls(keepVisible: true);
-      activePanel.value = panel;
+    void openPanel({required PlayerOverlayState panel}) {
+      controlsTimer.value?.cancel();
+      overlayState.value = panel;
     }
 
     void handleBackgroundTap() {
-      if (activePanel.value != null) {
-        activePanel.value = null;
-        showControls();
-        return;
+      switch (overlayState.value) {
+        case PlayerOverlayState.channels:
+        case PlayerOverlayState.settings:
+          showControls();
+          return;
+        case PlayerOverlayState.controls:
+          hideControls();
+          return;
+        case PlayerOverlayState.channelHint:
+        case PlayerOverlayState.hidden:
+          showControls();
+          return;
       }
-
-      controlsVisible.value ? hideControls() : showControls();
     }
 
     useEffect(() {
       final timer = Timer(const Duration(seconds: 2), () {
-        if (context.mounted) {
-          showChannelHint.value = false;
+        if (context.mounted &&
+            overlayState.value == PlayerOverlayState.channelHint) {
+          overlayState.value = PlayerOverlayState.hidden;
         }
       });
       return timer.cancel;
@@ -102,18 +105,27 @@ class PlayerControlsOverlay extends HookWidget {
           behavior: HitTestBehavior.opaque,
           onTap: handleBackgroundTap,
         ),
-        if ((showChannelHint.value || controlsVisible.value) &&
-            activePanel.value == null)
-          Positioned(
-            left: 24,
-            top: 24,
-            child: ChannelIdentity(
-              channel: channel,
-              channelIndex: channelIndex,
+        ...switch (overlayState.value) { 
+          PlayerOverlayState.channelHint => [
+            Positioned(
+              left: 24,
+              top: 24,
+              child: ChannelIdentity(
+                channel: channel,
+                channelIndex: channelIndex,
+              ),
             ),
-          ),
-        if (controlsVisible.value) ...[
-          if (activePanel.value == null)
+          ],
+          PlayerOverlayState.hidden => const [],
+          PlayerOverlayState.controls => [
+            Positioned(
+              left: 24,
+              top: 24,
+              child: ChannelIdentity(
+                channel: channel,
+                channelIndex: channelIndex,
+              ),
+            ),
             Positioned(
               right: 24,
               top: 24,
@@ -122,7 +134,6 @@ class PlayerControlsOverlay extends HookWidget {
                 onPressed: onExit,
               ),
             ),
-          if (activePanel.value == null)
             Positioned(
               left: 24,
               right: 24,
@@ -200,19 +211,20 @@ class PlayerControlsOverlay extends HookWidget {
                       useOwnLayer: true,
                       icon: const Icon(CupertinoIcons.list_bullet),
                       onPressed: () =>
-                          openPanel(panel: PlayerControlPanel.channels),
+                          openPanel(panel: PlayerOverlayState.channels),
                     ),
                     GlassIconButton(
                       useOwnLayer: true,
                       icon: const Icon(CupertinoIcons.settings),
                       onPressed: () =>
-                          openPanel(panel: PlayerControlPanel.settings),
+                          openPanel(panel: PlayerOverlayState.settings),
                     ),
                   ],
                 ),
               ),
             ),
-          if (activePanel.value == PlayerControlPanel.channels)
+          ],
+          PlayerOverlayState.channels => [
             Positioned(
               top: 16,
               right: 16,
@@ -223,7 +235,8 @@ class PlayerControlsOverlay extends HookWidget {
                 onSelected: onChannelSelected,
               ),
             ),
-          if (activePanel.value == PlayerControlPanel.settings)
+          ],
+          PlayerOverlayState.settings => [
             Positioned(
               right: 24,
               bottom: 24,
@@ -232,7 +245,8 @@ class PlayerControlsOverlay extends HookWidget {
                 onVideoFitChanged: onVideoFitChanged,
               ),
             ),
-        ],
+          ],
+        },
       ],
     );
   }
