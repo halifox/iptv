@@ -58,7 +58,7 @@ class PlayerControlsOverlay extends HookWidget {
       showChannelHint.value = false;
       controlsVisible.value = true;
       if (!keepVisible) {
-        controlsTimer.value = Timer(const Duration(seconds: 6), () {
+        controlsTimer.value = Timer(const Duration(seconds: 60), () {
           if (context.mounted) {
             hideControls();
           }
@@ -114,21 +114,9 @@ class PlayerControlsOverlay extends HookWidget {
               children: [
                 ChannelIdentity(channel: channel, channelIndex: channelIndex),
                 const Spacer(),
-                GlassButton.custom(
-                  useOwnLayer: true,
-                  width: 88,
-                  height: 44,
-                  shape: const LiquidRoundedSuperellipse(borderRadius: 44),
-                  quality: GlassQuality.premium,
-                  onTap: onExit,
-                  child: const Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(CupertinoIcons.xmark, size: 18),
-                      SizedBox(width: 8),
-                      Text('退出'),
-                    ],
-                  ),
+                GlassIconButton(
+                  icon: Icon(CupertinoIcons.xmark),
+                  onPressed: onExit,
                 ),
               ],
             ),
@@ -136,68 +124,72 @@ class PlayerControlsOverlay extends HookWidget {
           Positioned(
             left: 24,
             right: 24,
-            bottom: 24,
+            bottom: 16,
             child: GlassContainer(
               useOwnLayer: true,
-              height: 76,
-              padding: const EdgeInsets.symmetric(horizontal: 14),
+              shape: const LiquidRoundedSuperellipse(borderRadius: 44),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
               child: Row(
+                spacing: 8,
                 children: [
                   GlassIconButton(
                     useOwnLayer: true,
-                    icon: const Icon(CupertinoIcons.backward_end_fill),
+                    icon: const Icon(CupertinoIcons.backward_end),
                     onPressed: onPreviousChannel,
                   ),
-                  const SizedBox(width: 8),
                   GlassIconButton(
                     useOwnLayer: true,
-                    size: 54,
                     icon: Icon(
-                      playing
-                          ? CupertinoIcons.pause_fill
-                          : CupertinoIcons.play_fill,
+                      playing ? CupertinoIcons.pause : CupertinoIcons.play,
                     ),
                     onPressed: () {
                       showControls();
                       onTogglePlayback();
                     },
                   ),
-                  const SizedBox(width: 8),
                   GlassIconButton(
                     useOwnLayer: true,
-                    icon: const Icon(CupertinoIcons.forward_end_fill),
+                    icon: const Icon(CupertinoIcons.forward_end),
                     onPressed: onNextChannel,
                   ),
-                  const SizedBox(width: 22),
-                  Icon(
-                    volume == 0
-                        ? CupertinoIcons.speaker_slash_fill
-                        : CupertinoIcons.speaker_2_fill,
-                    color: CupertinoColors.white,
-                    size: 20,
-                  ),
-                  const SizedBox(width: 10),
-                  SizedBox(
-                    width: 190,
-                    child: GlassSlider(
-                      useOwnLayer: true,
-                      value: volume.clamp(0, 100).toDouble(),
-                      min: 0,
-                      max: 100,
-                      onChangeStart: (value) => showControls(keepVisible: true),
-                      onChanged: onVolumeChanged,
-                      onChangeEnd: (value) => showControls(),
+                  GlassContainer(
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    shape: const LiquidRoundedSuperellipse(borderRadius: 44),
+                    child: Row(
+                      spacing: 8,
+                      children: [
+                        Icon(
+                          volume == 0
+                              ? CupertinoIcons.speaker_slash
+                              : CupertinoIcons.speaker_2,
+                          color: CupertinoColors.white,
+                          size: 20,
+                        ),
+                        SizedBox(
+                          width: 190,
+                          child: GlassSlider(
+                            useOwnLayer: true,
+                            value: volume.clamp(0, 100).toDouble(),
+                            min: 0,
+                            max: 100,
+                            onChangeStart: (value) =>
+                                showControls(keepVisible: true),
+                            onChanged: onVolumeChanged,
+                            onChangeEnd: (value) => showControls(),
+                          ),
+                        ),
+                        SizedBox(
+                          width: 42,
+                          child: Text(
+                            '${volume.round()}%',
+                            textAlign: TextAlign.right,
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(width: 10),
-                  SizedBox(
-                    width: 42,
-                    child: Text(
-                      '${volume.round()}%',
-                      textAlign: TextAlign.right,
-                      style: const TextStyle(fontSize: 12),
-                    ),
-                  ),
+
                   const Spacer(),
                   GlassIconButton(
                     useOwnLayer: true,
@@ -205,7 +197,6 @@ class PlayerControlsOverlay extends HookWidget {
                     onPressed: () =>
                         showPanel(panel: PlayerControlPanel.channels),
                   ),
-                  const SizedBox(width: 8),
                   GlassIconButton(
                     useOwnLayer: true,
                     icon: const Icon(CupertinoIcons.settings),
@@ -256,63 +247,37 @@ class ChannelIdentity extends StatelessWidget {
   Widget build(BuildContext context) {
     return GlassContainer(
       useOwnLayer: true,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      height: 44,
+      padding: const EdgeInsets.only(left: 8, right: 18),
+      quality: .premium,
+      shape: const LiquidRoundedSuperellipse(borderRadius: 44),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        spacing: 4,
         children: [
-          ChannelLogo(channel: channel),
-          const SizedBox(width: 10),
-          Text(
-            '${channelIndex + 1}',
-            style: const TextStyle(
-              color: CupertinoColors.systemGrey2,
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(width: 8),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 280),
+          GlassContainer(
+            height: 32,
+            width: 32,
+            alignment: .center,
+            shape: const LiquidRoundedSuperellipse(borderRadius: 44),
             child: Text(
-              channel.name,
+              '${channelIndex + 1}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
             ),
           ),
+          CachedNetworkImage(
+            imageUrl: channel.logoUrl,
+            errorWidget: (context, url, error) => SizedBox.shrink(),
+          ),
+          Text(
+            channel.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+          ),
         ],
-      ),
-    );
-  }
-}
-
-class ChannelLogo extends StatelessWidget {
-  const ChannelLogo({required this.channel, this.size = 38, super.key});
-
-  final IptvChannel channel;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    final fallback = Container(
-      width: size,
-      height: size,
-      alignment: Alignment.center,
-      color: const Color(0xFF202630),
-      child: Text(
-        String.fromCharCodes(channel.name.runes.take(2)),
-        style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
-      ),
-    );
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(9),
-      child: CachedNetworkImage(
-        imageUrl: channel.logoUrl,
-        width: size,
-        height: size,
-        fit: BoxFit.contain,
-        placeholder: (context, url) => fallback,
-        errorWidget: (context, url, error) => fallback,
       ),
     );
   }
@@ -355,7 +320,7 @@ class ChannelListPanel extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 6),
                   itemCount: channels.length,
                   itemBuilder: (context, index) {
-                    final item = channels[index];
+                    final channel = channels[index];
                     final selected = index == channelIndex;
                     return CupertinoButton(
                       padding: const EdgeInsets.symmetric(
@@ -378,11 +343,15 @@ class ChannelListPanel extends StatelessWidget {
                               ),
                             ),
                           ),
-                          ChannelLogo(channel: item, size: 32),
+                          CachedNetworkImage(
+                            imageUrl: channel.logoUrl,
+                            errorWidget: (context, url, error) =>
+                                SizedBox.shrink(),
+                          ),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              item.name,
+                              channel.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
