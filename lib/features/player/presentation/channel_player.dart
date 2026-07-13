@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:iptv/features/channels/domain/iptv_channel.dart';
@@ -25,7 +26,6 @@ class ChannelPlayer extends HookWidget {
     final player = useMemoized(Player.new);
     final controller = useMemoized(() => VideoController(player), [player]);
     final focusNode = useFocusNode();
-    final playbackError = useState<String?>(null);
     final showChannelHint = useState(true);
     final bufferingSnapshot = useStream(
       player.stream.buffering,
@@ -50,15 +50,11 @@ class ChannelPlayer extends HookWidget {
 
     useEffect(() {
       final subscription = player.stream.error.listen((message) {
-        if (context.mounted) {
-          playbackError.value = message;
-        }
+        debugPrint('ChannelPlayer [${channel.name}] media_kit: $message');
       });
       unawaited(
         player.open(Media(sourceUrl), play: true).catchError((Object error) {
-          if (context.mounted) {
-            playbackError.value = error.toString();
-          }
+          debugPrint('ChannelPlayer [${channel.name}] open: $error');
         }),
       );
       return () {
@@ -66,17 +62,6 @@ class ChannelPlayer extends HookWidget {
         unawaited(player.dispose());
       };
     }, [player, sourceUrl]);
-
-    void retryPlayback() {
-      playbackError.value = null;
-      unawaited(
-        player.open(Media(sourceUrl), play: true).catchError((Object error) {
-          if (context.mounted) {
-            playbackError.value = error.toString();
-          }
-        }),
-      );
-    }
 
     void handleKeyEvent({required KeyEvent event}) {
       if (event is! KeyDownEvent) {
@@ -86,11 +71,6 @@ class ChannelPlayer extends HookWidget {
         onPreviousChannel();
       } else if (event.logicalKey == LogicalKeyboardKey.arrowDown) {
         onNextChannel();
-      } else if (event.logicalKey == LogicalKeyboardKey.enter ||
-          event.logicalKey == LogicalKeyboardKey.select) {
-        if (playbackError.value != null) {
-          retryPlayback();
-        }
       }
     }
 
@@ -100,7 +80,6 @@ class ChannelPlayer extends HookWidget {
       onKeyEvent: (event) => handleKeyEvent(event: event),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: playbackError.value == null ? null : retryPlayback,
         onVerticalDragEnd: (details) {
           final velocity = details.primaryVelocity ?? 0;
           if (velocity < -180) {
@@ -122,9 +101,9 @@ class ChannelPlayer extends HookWidget {
                 pauseUponEnteringBackgroundMode: true,
                 resumeUponEnteringForegroundMode: true,
               ),
-              if (buffering && playbackError.value == null)
+              if (buffering)
                 const Center(child: CupertinoActivityIndicator(radius: 16)),
-              if (showChannelHint.value && playbackError.value == null)
+              if (showChannelHint.value)
                 Positioned(
                   left: 24,
                   top: 24,
@@ -140,37 +119,6 @@ class ChannelPlayer extends HookWidget {
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                       ),
-                    ),
-                  ),
-                ),
-              if (playbackError.value != null)
-                Center(
-                  child: GlassContainer(
-                    useOwnLayer: true,
-                    width: 380,
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(
-                          CupertinoIcons.exclamationmark_triangle_fill,
-                          color: CupertinoColors.systemOrange,
-                          size: 28,
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          '${channel.name} 播放失败',
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                        const SizedBox(height: 6),
-                        const Text(
-                          '点击重试，或上下滑动切换频道',
-                          style: TextStyle(
-                            color: CupertinoColors.systemGrey2,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
                     ),
                   ),
                 ),
