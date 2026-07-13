@@ -267,10 +267,6 @@ class ChannelIdentity extends StatelessWidget {
               style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
             ),
           ),
-          CachedNetworkImage(
-            imageUrl: channel.logoUrl,
-            errorWidget: (context, url, error) => SizedBox.shrink(),
-          ),
           Text(
             channel.name,
             maxLines: 1,
@@ -342,11 +338,6 @@ class ChannelListPanel extends StatelessWidget {
                                 fontSize: 12,
                               ),
                             ),
-                          ),
-                          CachedNetworkImage(
-                            imageUrl: channel.logoUrl,
-                            errorWidget: (context, url, error) =>
-                                SizedBox.shrink(),
                           ),
                           const SizedBox(width: 10),
                           Expanded(
