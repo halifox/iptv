@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:iptv/features/channels/domain/iptv_channel.dart';
-import 'package:iptv/shared/presentation/app_theme.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 enum PlayerControlPanel { channels, settings }
@@ -134,7 +133,7 @@ class PlayerControlsOverlay extends HookWidget {
                     useOwnLayer: true,
                     icon: Icon(
                       playing ? CupertinoIcons.pause : CupertinoIcons.play,
-                      ),
+                    ),
                     onPressed: () {
                       showControls();
                       onTogglePlayback();
@@ -205,9 +204,9 @@ class PlayerControlsOverlay extends HookWidget {
           ),
           if (activePanel.value == PlayerControlPanel.channels)
             Positioned(
-              top: 0,
-              right: 0,
-              bottom: 0,
+              top: 12,
+              right: 12,
+              bottom: 12,
               child: ChannelListPanel(
                 channels: channels,
                 channelIndex: channelIndex,
@@ -295,212 +294,23 @@ class ChannelListPanel extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    final searchController = useTextEditingController();
-    final query = useState('');
-    final normalizedQuery = query.value.trim().toLowerCase();
-    final filteredChannels = [
-      for (final (index, channel) in channels.indexed)
-        if (normalizedQuery.isEmpty ||
-            channel.name.toLowerCase().contains(normalizedQuery) ||
-            '${index + 1}'.contains(normalizedQuery))
-          (index: index, channel: channel),
-    ];
-
     return GlassContainer(
       useOwnLayer: true,
-      width: 400,
+      width: 200,
       quality: .premium,
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      '频道列表',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      '${filteredChannels.length} / ${channels.length} 个频道',
-                      style: const TextStyle(
-                        color: CupertinoColors.systemGrey2,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              GlassIconButton(
-                useOwnLayer: true,
-                icon: const Icon(CupertinoIcons.chevron_right),
-                onPressed: onClose,
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          GlassContainer(
-            useOwnLayer: true,
-            height: 44,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            shape: const LiquidRoundedSuperellipse(borderRadius: 44),
-            child: Row(
-              spacing: 10,
-              children: [
-                const Icon(
-                  CupertinoIcons.search,
-                  color: CupertinoColors.systemGrey2,
-                  size: 18,
-                ),
-                Expanded(
-                  child: CupertinoTextField(
-                    controller: searchController,
-                    placeholder: '搜索频道名称或序号',
-                    decoration: null,
-                    padding: EdgeInsets.zero,
-                    style: const TextStyle(color: CupertinoColors.white),
-                    placeholderStyle: const TextStyle(
-                      color: CupertinoColors.systemGrey2,
-                    ),
-                    onChanged: (value) => query.value = value,
-                  ),
-                ),
-                if (query.value.isNotEmpty)
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () {
-                      searchController.clear();
-                      query.value = '';
-                    },
-                    child: const Padding(
-                      padding: EdgeInsets.all(4),
-                      child: Icon(
-                        CupertinoIcons.xmark_circle_fill,
-                        color: CupertinoColors.systemGrey2,
-                        size: 17,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: ColoredBox(
-                color: const Color(0xCC0A0D12),
-                child: filteredChannels.isEmpty
-                    ? const Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              CupertinoIcons.search,
-                              color: CupertinoColors.systemGrey2,
-                              size: 24,
-                            ),
-                            SizedBox(height: 10),
-                            Text(
-                              '没有匹配的频道',
-                              style: TextStyle(
-                                color: CupertinoColors.systemGrey2,
-                              ),
-                            ),
-                          ],
-                        ),
-                      )
-                    : ListView.separated(
-                        padding: const EdgeInsets.all(8),
-                        itemCount: filteredChannels.length,
-                        separatorBuilder: (context, index) =>
-                            const SizedBox(height: 4),
-                        itemBuilder: (context, filteredIndex) {
-                          final entry = filteredChannels[filteredIndex];
-                          final index = entry.index;
-                          final selected = index == channelIndex;
-                          return DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: selected
-                                  ? const Color(0x3364D2FF)
-                                  : const Color(0x00000000),
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            child: CupertinoButton(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 7,
-                              ),
-                              borderRadius: BorderRadius.circular(14),
-                              onPressed: () => onSelected(index),
-                              child: Row(
-                                children: [
-                                  DecoratedBox(
-                                    decoration: BoxDecoration(
-                                      color: selected
-                                          ? const Color(0x3364D2FF)
-                                          : const Color(0x14FFFFFF),
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                    child: SizedBox(
-                                      width: 36,
-                                      height: 36,
-                                      child: Center(
-                                        child: Text(
-                                          '${index + 1}',
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            color: selected
-                                                ? AppTheme.accent
-                                                : CupertinoColors.systemGrey2,
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Text(
-                                      entry.channel.name,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        color: CupertinoColors.white,
-                                        fontSize: 15,
-                                        fontWeight: selected
-                                            ? FontWeight.w700
-                                            : FontWeight.w400,
-                                      ),
-                                    ),
-                                  ),
-                                  if (selected) ...[
-                                    const SizedBox(width: 8),
-                                    const Icon(
-                                      CupertinoIcons.checkmark_circle_fill,
-                                      color: AppTheme.accent,
-                                      size: 18,
-                                    ),
-                                  ],
-                                ],
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-              ),
-            ),
-          ),
-        ],
+      shape: const LiquidRoundedSuperellipse(borderRadius: 26),
+      padding: const EdgeInsets.all(4),
+      child: ListView.builder(
+        itemCount: channels.length,
+        itemBuilder: (context, index) {
+          final channel = channels[index];
+          return GlassListTile.standalone(
+            title: Text("#${index + 1} ${channel.name}"),
+            onTap: () {
+              onSelected(index);
+            },
+          );
+        },
       ),
     );
   }
