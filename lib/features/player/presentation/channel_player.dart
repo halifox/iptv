@@ -1,77 +1,42 @@
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:iptv/features/channels/domain/iptv_channel.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:iptv/features/channels/application/channel_providers.dart';
+import 'package:iptv/features/player/application/player_session_provider.dart';
+import 'package:iptv/features/player/domain/player_settings.dart';
 import 'package:iptv/features/player/presentation/player_controls_overlay.dart';
-import 'package:iptv/features/player/presentation/player_video_settings.dart';
 import 'package:iptv/features/player/presentation/video_playback_surface.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
-class ChannelPlayer extends HookWidget {
-  const ChannelPlayer({
-    required this.channel,
-    required this.channels,
-    required this.channelIndex,
-    required this.onPreviousChannel,
-    required this.onNextChannel,
-    required this.onChannelSelected,
-    super.key,
-  });
-
-  final IptvChannel channel;
-  final List<IptvChannel> channels;
-  final int channelIndex;
-  final VoidCallback onPreviousChannel;
-  final VoidCallback onNextChannel;
-  final ValueChanged<int> onChannelSelected;
+class ChannelPlayer extends HookConsumerWidget {
+  const ChannelPlayer({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final videoFit = useState(BoxFit.contain);
-    final decodeMode = useState(PlayerDecodeMode.automatic);
-    final colorSettings = useState(const VideoColorSettings());
-    final preferredVolume = useRef(100.0);
-    final player = useMemoized(Player.new, [decodeMode.value]);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final channels = ref.watch(channelListProvider).requireValue;
+    final preferences = ref.watch(playbackPreferencesProvider);
+    final channelIndex = preferences.channelIndex
+        .clamp(0, channels.length - 1)
+        .toInt();
+    final channel = channels[channelIndex];
+    final decodeMode = ref.watch(
+      playerSessionProvider.select((value) => value.decodeMode),
+    );
+    final player = useMemoized(Player.new, [decodeMode]);
     final controller = useMemoized(
       () => VideoController(
         player,
         configuration: VideoControllerConfiguration(
           enableHardwareAcceleration:
-              decodeMode.value == PlayerDecodeMode.automatic,
-          hwdec: decodeMode.value == PlayerDecodeMode.software ? 'no' : null,
+              decodeMode == PlayerDecodeMode.automatic,
+          hwdec: decodeMode == PlayerDecodeMode.software ? 'no' : null,
         ),
       ),
       [player],
     );
-    final playingSnapshot = useStream(
-      player.stream.playing,
-      initialData: player.state.playing,
-    );
-    final volumeSnapshot = useStream(
-      player.stream.volume,
-      initialData: player.state.volume,
-    );
-    final bufferingSnapshot = useStream(
-      player.stream.buffering,
-      initialData: player.state.buffering,
-    );
-    final tracksSnapshot = useStream(
-      player.stream.tracks,
-      initialData: player.state.tracks,
-    );
-    final trackSnapshot = useStream(
-      player.stream.track,
-      initialData: player.state.track,
-    );
-    final playing = playingSnapshot.data ?? false;
-    final volume = volumeSnapshot.data ?? 100;
-    final buffering = bufferingSnapshot.data ?? false;
-    final tracks = tracksSnapshot.data ?? const Tracks();
-    final track = trackSnapshot.data ?? const Track();
     final sourceUrl = channel.url;
 
     Future<void> openCurrentSource({
@@ -80,17 +45,29 @@ class ChannelPlayer extends HookWidget {
     }) async {
       try {
         await activePlayer.open(Media(url), play: true);
-        await activePlayer.setVolume(preferredVolume.value);
+        final volume = ref.read(playerSessionProvider).volume;
+        await activePlayer.setVolume(volume);
       } catch (error) {
         debugPrint('ChannelPlayer [${channel.name}] open: $error');
       }
     }
 
     useEffect(() {
+      final notifier = ref.read(playerSessionProvider.notifier);
+      var canceled = false;
+      unawaited(
+        Future<void>(() {
+          if (!canceled) {
+            notifier.attach(player: player);
+          }
+        }),
+      );
       final subscription = player.stream.error.listen((message) {
         debugPrint('ChannelPlayer media_kit: $message');
       });
       return () {
+        canceled = true;
+        notifier.detach(player: player);
         unawaited(subscription.cancel());
         unawaited(player.dispose());
       };
@@ -108,39 +85,8 @@ class ChannelPlayer extends HookWidget {
       children: [
         VideoPlaybackSurface(
           controller: controller,
-          fit: videoFit.value,
-          buffering: buffering,
-          colorSettings: colorSettings.value,
         ),
-        PlayerControlsOverlay(
-          channel: channel,
-          channels: channels,
-          channelIndex: channelIndex,
-          playing: playing,
-          volume: volume,
-          videoFit: videoFit.value,
-          decodeMode: decodeMode.value,
-          decodeModeSupported: !kIsWeb,
-          colorSettings: colorSettings.value,
-          tracks: tracks,
-          track: track,
-          onPreviousChannel: onPreviousChannel,
-          onNextChannel: onNextChannel,
-          onChannelSelected: onChannelSelected,
-          onTogglePlayback: () => unawaited(player.playOrPause()),
-          onVolumeChanged: (value) {
-            preferredVolume.value = value;
-            unawaited(player.setVolume(value));
-          },
-          onVideoFitChanged: (value) => videoFit.value = value,
-          onDecodeModeChanged: (value) => decodeMode.value = value,
-          onColorSettingsChanged: (value) => colorSettings.value = value,
-          onVideoTrackChanged: (value) =>
-              unawaited(player.setVideoTrack(value)),
-          onAudioTrackChanged: (value) =>
-              unawaited(player.setAudioTrack(value)),
-          onExit: () => unawaited(SystemNavigator.pop()),
-        ),
+        const PlayerControlsOverlay(),
       ],
     );
   }

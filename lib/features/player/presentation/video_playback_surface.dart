@@ -1,28 +1,33 @@
 import 'package:flutter/cupertino.dart';
-import 'package:iptv/features/player/presentation/player_video_settings.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:iptv/features/player/application/player_session_provider.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
-class VideoPlaybackSurface extends StatelessWidget {
+class VideoPlaybackSurface extends ConsumerWidget {
   const VideoPlaybackSurface({
     required this.controller,
-    required this.fit,
-    required this.buffering,
-    required this.colorSettings,
     super.key,
   });
 
   final VideoController controller;
-  final BoxFit fit;
-  final bool buffering;
-  final VideoColorSettings colorSettings;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final videoState = ref.watch(
+      playerSessionProvider.select(
+        (value) => (
+          fit: value.videoFit,
+          buffering: value.buffering,
+          colorSettings: value.colorSettings,
+        ),
+      ),
+    );
+    final colorSettings = videoState.colorSettings;
     final video = Video(
       controller: controller,
       controls: NoVideoControls,
-      fit: fit,
+      fit: videoState.fit,
       fill: CupertinoColors.black,
       pauseUponEnteringBackgroundMode: true,
       resumeUponEnteringForegroundMode: true,
@@ -39,7 +44,7 @@ class VideoPlaybackSurface extends StatelessWidget {
               colorFilter: ColorFilter.matrix(colorSettings.matrix),
               child: video,
             ),
-          if (buffering)
+          if (videoState.buffering)
             const Center(
               child: GlassProgressIndicator.circular(
                 useOwnLayer: true,

@@ -1,8 +1,4 @@
-import 'dart:async';
-
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:iptv/features/channels/application/channel_providers.dart';
 import 'package:iptv/features/player/presentation/channel_player.dart';
@@ -14,7 +10,6 @@ class IptvPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final channelsAsync = ref.watch(channelListProvider);
-    final preferences = ref.watch(playbackPreferencesProvider);
     return GlassScaffold(
       edgeToEdge: true,
       edgeFade: false,
@@ -35,27 +30,13 @@ class IptvPage extends HookConsumerWidget {
           onRetry: () => ref.invalidate(channelListProvider),
         ),
         data: (channels) {
-          final channelIndex = preferences.channelIndex;
-          final channel = channels[channelIndex];
-
-          void selectChannel({required int index}) {
-            ref
-                .read(playbackPreferencesProvider.notifier)
-                .select(channelIndex: index);
+          if (channels.isEmpty) {
+            return FullScreenLoadError(
+              message: '频道列表为空',
+              onRetry: () => ref.invalidate(channelListProvider),
+            );
           }
-
-          return ChannelPlayer(
-            channel: channel,
-            channels: channels,
-            channelIndex: channelIndex,
-            onPreviousChannel: () => selectChannel(
-              index: (channelIndex - 1) % channels.length,
-            ),
-            onNextChannel: () => selectChannel(
-              index: (channelIndex + 1) % channels.length,
-            ),
-            onChannelSelected: (index) => selectChannel(index: index),
-          );
+          return const ChannelPlayer();
         },
       ),
     );
