@@ -251,7 +251,7 @@ class ChannelIdentity extends StatelessWidget {
     return GlassContainer(
       useOwnLayer: true,
       height: 44,
-      padding: .symmetric(horizontal: 16),
+      padding: .symmetric(horizontal: 16), 
       quality: .premium,
       alignment: .center,
       shape: const LiquidRoundedSuperellipse(borderRadius: 44),
@@ -320,20 +320,34 @@ class ChannelListPanel extends HookWidget {
                   begin: channelIndex.toDouble(),
                   end: channelIndex.toDouble(),
                 ),
-                duration: const Duration(milliseconds: 420),
+                duration: const Duration(milliseconds: 360),
                 curve: Curves.easeOutBack,
-                child: const GlassContainer(
+                child: GlassContainer(
                   useOwnLayer: true,
                   quality: .premium,
                   height: tileHeight - indicatorInset * 2,
-                  shape: LiquidRoundedSuperellipse(borderRadius: 14),
-                  settings: LiquidGlassSettings(
-                    glassColor: Color(0x18FFFFFF),
-                    thickness: 24,
-                    blur: 3,
-                    chromaticAberration: 0.08,
-                    lightIntensity: 0.8,
-                    ambientRim: 0.12,
+                  allowElevation: true,
+                  glowIntensity: 0.7,
+                  shape: const LiquidRoundedSuperellipse(borderRadius: 14),
+                  settings: const LiquidGlassSettings(
+                    glassColor: Color(0x42FFFFFF),
+                    thickness: 34,
+                    blur: 7,
+                    chromaticAberration: 0.16,
+                    lightIntensity: 1,
+                    ambientStrength: 0.18,
+                    ambientRim: 0.32,
+                    saturation: 1.8,
+                  ),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: const Color(0x14FFFFFF),
+                      border: Border.all(
+                        color: const Color(0x70FFFFFF),
+                        width: 1,
+                      ),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                   ),
                 ),
                 builder: (context, animatedIndex, child) {
@@ -379,6 +393,13 @@ class ChannelListPanel extends HookWidget {
                       fontSize: 16,
                       fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                     ),
+                    trailing: selected
+                        ? const Icon(
+                            CupertinoIcons.checkmark,
+                            color: CupertinoColors.white,
+                            size: 16,
+                          )
+                        : null,
                     onTap: () => onSelected(index),
                   ),
                 );
