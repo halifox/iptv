@@ -38,18 +38,9 @@ class IptvPage extends HookConsumerWidget {
           final channelIndex = preferences.channelIndex;
           final channel = channels[channelIndex];
 
-          void changeChannel({required int offset}) {
-            final nextIndex = (channelIndex + offset) % channels.length;
-            ref
-                .read(playbackPreferencesProvider.notifier)
-                .select(channelIndex: nextIndex);
-          }
-
           return ChannelPlayer(
             key: ValueKey(channelIndex),
             channel: channel,
-            onNextChannel: () => changeChannel(offset: 1),
-            onPreviousChannel: () => changeChannel(offset: -1),
           );
         },
       ),
