@@ -105,7 +105,7 @@ class PlayerControlsOverlay extends HookWidget {
           behavior: HitTestBehavior.opaque,
           onTap: handleBackgroundTap,
         ),
-        ...switch (overlayState.value) { 
+        ...switch (overlayState.value) {
           PlayerOverlayState.channelHint => [
             Positioned(
               left: 24,
@@ -238,8 +238,9 @@ class PlayerControlsOverlay extends HookWidget {
           ],
           PlayerOverlayState.settings => [
             Positioned(
-              right: 24,
-              bottom: 24,
+              top: 16,
+              right: 16,
+              bottom: 16,
               child: PlayerSettingsPanel(
                 videoFit: videoFit,
                 onVideoFitChanged: onVideoFitChanged,
@@ -433,6 +434,39 @@ class PlayerSettingsPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return GlassContainer(
+      useOwnLayer: true,
+      width: 200,
+      quality: .minimal,
+      padding: .symmetric(vertical: 8, horizontal: 8),
+      shape: const LiquidRoundedSuperellipse(borderRadius: 26),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: .start,
+          crossAxisAlignment: .start,
+          children: [
+            Text(
+              '画面比例',
+              style: TextStyle(
+                color: CupertinoColors.systemGrey2,
+                fontSize: 12,
+              ),
+            ),
+            GlassSegmentedControl(
+              useOwnLayer: true,
+              segments: const [
+                GlassSegment(label: '适应'),
+                GlassSegment(label: '填充'),
+              ],
+              selectedIndex: videoFit == BoxFit.contain ? 0 : 1,
+              onSegmentSelected: (index) =>
+                  onVideoFitChanged(index == 0 ? BoxFit.contain : BoxFit.cover),
+            ),
+          ],
+        ),
+      ),
+    );
+
     return SizedBox(
       width: 300,
       child: Column(
