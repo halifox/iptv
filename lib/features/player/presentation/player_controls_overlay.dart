@@ -65,12 +65,19 @@ class PlayerControlsOverlay extends HookWidget {
       }
     }
 
-    void showPanel({required PlayerControlPanel panel}) {
+    void openPanel({required PlayerControlPanel panel}) {
       showControls(keepVisible: true);
-      activePanel.value = activePanel.value == panel ? null : panel;
-      if (activePanel.value == null) {
+      activePanel.value = panel;
+    }
+
+    void handleBackgroundTap() {
+      if (activePanel.value != null) {
+        activePanel.value = null;
         showControls();
+        return;
       }
+
+      controlsVisible.value ? hideControls() : showControls();
     }
 
     useEffect(() {
@@ -93,7 +100,7 @@ class PlayerControlsOverlay extends HookWidget {
       children: [
         GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTap: controlsVisible.value ? hideControls : showControls,
+          onTap: handleBackgroundTap,
         ),
         if (showChannelHint.value || controlsVisible.value)
           Positioned(
@@ -113,95 +120,101 @@ class PlayerControlsOverlay extends HookWidget {
               onPressed: onExit,
             ),
           ),
-          Positioned(
-            left: 24,
-            right: 24,
-            bottom: 16,
-            child: GlassContainer(
-              useOwnLayer: true,
-              shape: const LiquidRoundedSuperellipse(borderRadius: 44),
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-              child: Row(
-                spacing: 8,
-                children: [
-                  GlassIconButton(
-                    useOwnLayer: true,
-                    icon: const Icon(CupertinoIcons.backward_end),
-                    onPressed: onPreviousChannel,
-                  ),
-                  GlassIconButton(
-                    useOwnLayer: true,
-                    icon: Icon(
-                      playing ? CupertinoIcons.pause : CupertinoIcons.play,
+          if (activePanel.value == null)
+            Positioned(
+              left: 24,
+              right: 24,
+              bottom: 16,
+              child: GlassContainer(
+                useOwnLayer: true,
+                shape: const LiquidRoundedSuperellipse(borderRadius: 44),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 8,
+                ),
+                child: Row(
+                  spacing: 8,
+                  children: [
+                    GlassIconButton(
+                      useOwnLayer: true,
+                      icon: const Icon(CupertinoIcons.backward_end),
+                      onPressed: onPreviousChannel,
                     ),
-                    onPressed: () {
-                      showControls();
-                      onTogglePlayback();
-                    },
-                  ),
-                  GlassIconButton(
-                    useOwnLayer: true,
-                    icon: const Icon(CupertinoIcons.forward_end),
-                    onPressed: onNextChannel,
-                  ),
-                  GlassContainer(
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    shape: const LiquidRoundedSuperellipse(borderRadius: 44),
-                    child: Row(
-                      spacing: 8,
-                      children: [
-                        GestureDetector(
-                          onTap: () {},
-                          child: Icon(
-                            volume == 0
-                                ? CupertinoIcons.speaker_slash
-                                : CupertinoIcons.speaker_2,
-                            color: CupertinoColors.white,
-                            size: 20,
-                          ),
-                        ),
-                        SizedBox(
-                          width: 190,
-                          child: GlassSlider(
-                            useOwnLayer: true,
-                            value: volume.clamp(0, 100).toDouble(),
-                            min: 0,
-                            max: 100,
-                            onChangeStart: (value) =>
-                                showControls(keepVisible: true),
-                            onChanged: onVolumeChanged,
-                            onChangeEnd: (value) => showControls(),
-                          ),
-                        ),
-                        SizedBox(
-                          width: 42,
-                          child: Text(
-                            '${volume.round()}%',
-                            textAlign: TextAlign.right,
-                            style: const TextStyle(fontSize: 12),
-                          ),
-                        ),
-                      ],
+                    GlassIconButton(
+                      useOwnLayer: true,
+                      icon: Icon(
+                        playing ? CupertinoIcons.pause : CupertinoIcons.play,
+                      ),
+                      onPressed: () {
+                        showControls();
+                        onTogglePlayback();
+                      },
                     ),
-                  ),
+                    GlassIconButton(
+                      useOwnLayer: true,
+                      icon: const Icon(CupertinoIcons.forward_end),
+                      onPressed: onNextChannel,
+                    ),
+                    GlassContainer(
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      shape: const LiquidRoundedSuperellipse(
+                        borderRadius: 44,
+                      ),
+                      child: Row(
+                        spacing: 8,
+                        children: [
+                          GestureDetector(
+                            onTap: () {},
+                            child: Icon(
+                              volume == 0
+                                  ? CupertinoIcons.speaker_slash
+                                  : CupertinoIcons.speaker_2,
+                              color: CupertinoColors.white,
+                              size: 20,
+                            ),
+                          ),
+                          SizedBox(
+                            width: 190,
+                            child: GlassSlider(
+                              useOwnLayer: true,
+                              value: volume.clamp(0, 100).toDouble(),
+                              min: 0,
+                              max: 100,
+                              onChangeStart: (value) =>
+                                  showControls(keepVisible: true),
+                              onChanged: onVolumeChanged,
+                              onChangeEnd: (value) => showControls(),
+                            ),
+                          ),
+                          SizedBox(
+                            width: 42,
+                            child: Text(
+                              '${volume.round()}%',
+                              textAlign: TextAlign.right,
+                              style: const TextStyle(fontSize: 12),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
 
-                  const Spacer(),
-                  GlassIconButton(
-                    useOwnLayer: true,
-                    icon: const Icon(CupertinoIcons.list_bullet),
-                    onPressed: () =>
-                        showPanel(panel: PlayerControlPanel.channels),
-                  ),
-                  GlassIconButton(
-                    useOwnLayer: true,
-                    icon: const Icon(CupertinoIcons.settings),
-                    onPressed: () =>
-                        showPanel(panel: PlayerControlPanel.settings),
-                  ),
-                ],
+                    const Spacer(),
+                    GlassIconButton(
+                      useOwnLayer: true,
+                      icon: const Icon(CupertinoIcons.list_bullet),
+                      onPressed: () =>
+                          openPanel(panel: PlayerControlPanel.channels),
+                    ),
+                    GlassIconButton(
+                      useOwnLayer: true,
+                      icon: const Icon(CupertinoIcons.settings),
+                      onPressed: () =>
+                          openPanel(panel: PlayerControlPanel.settings),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
           if (activePanel.value == PlayerControlPanel.channels)
             Positioned(
               top: 12,
@@ -211,13 +224,12 @@ class PlayerControlsOverlay extends HookWidget {
                 channels: channels,
                 channelIndex: channelIndex,
                 onSelected: onChannelSelected,
-                onClose: () => showPanel(panel: PlayerControlPanel.channels),
               ),
             ),
           if (activePanel.value == PlayerControlPanel.settings)
             Positioned(
               right: 24,
-              bottom: 112,
+              bottom: 24,
               child: PlayerSettingsPanel(
                 videoFit: videoFit,
                 onVideoFitChanged: onVideoFitChanged,
@@ -283,14 +295,12 @@ class ChannelListPanel extends HookWidget {
     required this.channels,
     required this.channelIndex,
     required this.onSelected,
-    required this.onClose,
     super.key,
   });
 
   final List<IptvChannel> channels;
   final int channelIndex;
   final ValueChanged<int> onSelected;
-  final VoidCallback onClose;
 
   @override
   Widget build(BuildContext context) {
