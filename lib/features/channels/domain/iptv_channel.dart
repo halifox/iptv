@@ -1,6 +1,5 @@
 class IptvChannel {
   const IptvChannel({
-    required this.id,
     required this.name,
     required this.tvgId,
     required this.logoUrl,
@@ -8,7 +7,6 @@ class IptvChannel {
     required this.url,
   });
 
-  final String id;
   final String name;
   final String tvgId;
   final String logoUrl;

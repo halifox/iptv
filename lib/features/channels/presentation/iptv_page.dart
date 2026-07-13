@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:iptv/features/channels/application/channel_providers.dart';
-import 'package:iptv/features/channels/domain/iptv_channel.dart';
 import 'package:iptv/features/player/presentation/channel_player.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
@@ -36,23 +35,18 @@ class IptvPage extends HookConsumerWidget {
           onRetry: () => ref.invalidate(channelListProvider),
         ),
         data: (channels) {
-          final channel = findSelectedChannel(
-            channels: channels,
-            channelId: preferences.channelId,
-          );
+          final channelIndex = preferences.channelIndex;
+          final channel = channels[channelIndex];
 
           void changeChannel({required int offset}) {
-            final currentIndex = channels.indexWhere(
-              (item) => item.id == channel.id,
-            );
-            final nextIndex = (currentIndex + offset) % channels.length;
+            final nextIndex = (channelIndex + offset) % channels.length;
             ref
                 .read(playbackPreferencesProvider.notifier)
-                .select(channel: channels[nextIndex]);
+                .select(channelIndex: nextIndex);
           }
 
           return ChannelPlayer(
-            key: ValueKey(channel.id),
+            key: ValueKey(channelIndex),
             channel: channel,
             onNextChannel: () => changeChannel(offset: 1),
             onPreviousChannel: () => changeChannel(offset: -1),
@@ -61,19 +55,6 @@ class IptvPage extends HookConsumerWidget {
       ),
     );
   }
-}
-
-IptvChannel findSelectedChannel({
-  required List<IptvChannel> channels,
-  required String? channelId,
-}) {
-  final selectedChannelId = channelId ?? '';
-  for (final channel in channels) {
-    if (channel.id == selectedChannelId) {
-      return channel;
-    }
-  }
-  return channels.first;
 }
 
 class FullScreenLoadError extends StatelessWidget {

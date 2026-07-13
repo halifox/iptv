@@ -16,7 +16,6 @@ class M3uParser {
       final attributes = parseAttributes(line: metadata);
       channels.add(
         IptvChannel(
-          id: index.toString(),
           name: parseDisplayName(line: metadata),
           tvgId: attributes['tvg-id'] ?? '',
           logoUrl: attributes['tvg-logo'] ?? '',

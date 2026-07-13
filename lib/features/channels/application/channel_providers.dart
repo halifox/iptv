@@ -13,16 +13,16 @@ final channelListProvider = FutureProvider<List<IptvChannel>>((ref) async {
 
 class PlaybackPreferences {
   const PlaybackPreferences({
-    this.channelId,
+    this.channelIndex = 0,
   });
 
-  final String? channelId;
+  final int channelIndex;
 
   PlaybackPreferences copyWith({
-    String? channelId,
+    int? channelIndex,
   }) {
     return PlaybackPreferences(
-      channelId: channelId ?? this.channelId,
+      channelIndex: channelIndex ?? this.channelIndex,
     );
   }
 }
@@ -33,19 +33,19 @@ final playbackPreferencesProvider =
     );
 
 class PlaybackPreferencesNotifier extends Notifier<PlaybackPreferences> {
-  static const channelKey = 'playback.channelId';
+  static const channelIndexKey = 'playback.channelIndex';
 
   @override
   PlaybackPreferences build() {
     final preferences = ref.watch(sharedPreferencesProvider);
     return PlaybackPreferences(
-      channelId: preferences.getString(channelKey),
+      channelIndex: preferences.getInt(channelIndexKey) ?? 0,
     );
   }
 
-  void select({required IptvChannel channel}) {
-    state = state.copyWith(channelId: channel.id);
+  void select({required int channelIndex}) {
+    state = state.copyWith(channelIndex: channelIndex);
     final preferences = ref.read(sharedPreferencesProvider);
-    unawaited(preferences.setString(channelKey, channel.id));
+    unawaited(preferences.setInt(channelIndexKey, channelIndex));
   }
 }
