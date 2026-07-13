@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:iptv/features/channels/domain/iptv_channel.dart';
@@ -151,12 +150,17 @@ class PlayerControlsOverlay extends HookWidget {
                     child: Row(
                       spacing: 8,
                       children: [
-                        Icon(
-                          volume == 0
-                              ? CupertinoIcons.speaker_slash
-                              : CupertinoIcons.speaker_2,
-                          color: CupertinoColors.white,
-                          size: 20,
+                        GestureDetector(
+                          onTap: () {
+                            
+                          },
+                          child: Icon(
+                            volume == 0
+                                ? CupertinoIcons.speaker_slash
+                                : CupertinoIcons.speaker_2,
+                            color: CupertinoColors.white,
+                            size: 20,
+                          ),
                         ),
                         SizedBox(
                           width: 190,
