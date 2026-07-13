@@ -45,7 +45,6 @@ class IptvPage extends HookConsumerWidget {
           }
 
           return ChannelPlayer(
-            key: ValueKey(channelIndex),
             channel: channel,
             channels: channels,
             channelIndex: channelIndex,

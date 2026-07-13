@@ -52,17 +52,21 @@ class ChannelPlayer extends HookWidget {
 
     useEffect(() {
       final subscription = player.stream.error.listen((message) {
-        debugPrint('ChannelPlayer [${channel.name}] media_kit: $message');
+        debugPrint('ChannelPlayer media_kit: $message');
       });
+      return () {
+        unawaited(subscription.cancel());
+        unawaited(player.dispose());
+      };
+    }, [player]);
+
+    useEffect(() {
       unawaited(
         player.open(Media(sourceUrl), play: true).catchError((Object error) {
           debugPrint('ChannelPlayer [${channel.name}] open: $error');
         }),
       );
-      return () {
-        unawaited(subscription.cancel());
-        unawaited(player.dispose());
-      };
+      return null;
     }, [player, sourceUrl]);
 
     return Stack(
