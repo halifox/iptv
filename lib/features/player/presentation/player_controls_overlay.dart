@@ -128,10 +128,7 @@ class PlayerControlsOverlay extends HookWidget {
               child: GlassContainer(
                 useOwnLayer: true,
                 shape: const LiquidRoundedSuperellipse(borderRadius: 44),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 8,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                 child: Row(
                   spacing: 8,
                   children: [
@@ -157,9 +154,7 @@ class PlayerControlsOverlay extends HookWidget {
                     ),
                     GlassContainer(
                       padding: const EdgeInsets.symmetric(horizontal: 14),
-                      shape: const LiquidRoundedSuperellipse(
-                        borderRadius: 44,
-                      ),
+                      shape: const LiquidRoundedSuperellipse(borderRadius: 44),
                       child: Row(
                         spacing: 8,
                         children: [
@@ -309,20 +304,36 @@ class ChannelListPanel extends HookWidget {
       width: 200,
       quality: .premium,
       shape: const LiquidRoundedSuperellipse(borderRadius: 26),
-      padding: const EdgeInsets.all(4),
-      child: ListView.builder(
-        itemCount: channels.length,
-        itemBuilder: (context, index) {
-          final channel = channels[index];
-          return GlassListTile(
-            title: Text(
-              "#${(index + 1).toString().padLeft(3, '0')} ${channel.name}",
-            ),
-            onTap: () {
-              onSelected(index);
-            },
-          );
+      child: ShaderMask(
+        shaderCallback: (Rect bounds) {
+          return const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              CupertinoColors.transparent,
+              CupertinoColors.black,
+              CupertinoColors.black,
+              CupertinoColors.transparent,
+            ],
+            stops: [0.0, 0.1, 0.9, 1.0],
+          ).createShader(bounds);
         },
+        blendMode: BlendMode.dstIn,
+        child: ListView.builder(
+          padding: const EdgeInsets.all(4),
+          itemCount: channels.length,
+          itemBuilder: (context, index) {
+            final channel = channels[index];
+            return GlassListTile(
+              title: Text(
+                "#${(index + 1).toString().padLeft(3, '0')} ${channel.name}",
+              ),
+              onTap: () {
+                onSelected(index);
+              },
+            );
+          },
+        ),
       ),
     );
   }
