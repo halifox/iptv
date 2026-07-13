@@ -39,7 +39,6 @@ class M3uParser {
       final idPart = tvgId.isEmpty ? name : tvgId;
       final id = '$group::$idPart';
       final existing = channelsById[id];
-      final duplicate = existing?.sources.any((source) => source.url == line);
 
       if (existing == null) {
         channelsById[id] = IptvChannel(
@@ -48,14 +47,7 @@ class M3uParser {
           tvgId: tvgId,
           logoUrl: attributes['tvg-logo']?.trim() ?? '',
           group: group,
-          sources: [IptvSource(url: line, label: '线路 1')],
-        );
-      } else if (duplicate != true) {
-        channelsById[id] = existing.copyWith(
-          sources: [
-            ...existing.sources,
-            IptvSource(url: line, label: '线路 ${existing.sources.length + 1}'),
-          ],
+          url: line,
         );
       }
 
