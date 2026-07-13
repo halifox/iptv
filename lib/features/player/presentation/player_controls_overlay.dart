@@ -151,9 +151,7 @@ class PlayerControlsOverlay extends HookWidget {
                       spacing: 8,
                       children: [
                         GestureDetector(
-                          onTap: () {
-                            
-                          },
+                          onTap: () {},
                           child: Icon(
                             volume == 0
                                 ? CupertinoIcons.speaker_slash
@@ -252,16 +250,19 @@ class ChannelIdentity extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         spacing: 4,
         children: [
-          GlassContainer(
+          SizedBox(
             height: 32,
             width: 32,
-            alignment: .center,
-            shape: const LiquidRoundedSuperellipse(borderRadius: 44),
-            child: Text(
-              '${channelIndex + 1}',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+            child: Center(
+              child: Text(
+                '${channelIndex + 1}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
           ),
           Text(
