@@ -103,9 +103,7 @@ class PlayerSettingsPanel extends ConsumerWidget {
               trailing: const Icon(CupertinoIcons.arrow_counterclockwise),
               onTap: session.colorSettings.isDefault
                   ? null
-                  : ref
-                        .read(playerSessionProvider.notifier)
-                        .resetColorSettings,
+                  : ref.read(playerSessionProvider.notifier).resetColorSettings,
             ),
           ],
         ),
@@ -325,12 +323,10 @@ class SettingsChoicePanel<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SettingsBackTile(title: title, onTap: onClose),
-        const SizedBox(height: 10),
-        GlassGroupedSection(
+    return SizedBox(
+      width: 340,
+      child: SingleChildScrollView(
+        child: GlassGroupedSection(
           useOwnLayer: true,
           quality: .minimal,
           margin: EdgeInsets.zero,
@@ -350,7 +346,7 @@ class SettingsChoicePanel<T> extends StatelessWidget {
               ),
           ],
         ),
-      ],
+      ),
     );
   }
 
@@ -405,9 +401,7 @@ class SettingsNavigationTile extends StatelessWidget {
               value,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: 13,
-              ),
+              style: const TextStyle(fontSize: 13),
             ),
           ),
           const SizedBox(width: 4),
