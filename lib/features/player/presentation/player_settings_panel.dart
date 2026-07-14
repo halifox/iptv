@@ -130,7 +130,7 @@ class PlayerSettingDetailPanel extends ConsumerWidget {
     final audioTracks = availableAudioTracks(session: session);
 
     return SizedBox(
-      width: 380,
+      width: 340,
       child: SingleChildScrollView(
         child: switch (section) {
           PlayerSettingSection.videoFit => SettingsChoicePanel<BoxFit>(
@@ -323,30 +323,25 @@ class SettingsChoicePanel<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 340,
-      child: SingleChildScrollView(
-        child: GlassGroupedSection(
-          useOwnLayer: true,
-          quality: .minimal,
-          margin: EdgeInsets.zero,
-          shape: const LiquidRoundedSuperellipse(borderRadius: 26),
-          children: [
-            for (final value in values)
-              GlassListTile(
-                title: Text(labelBuilder(value: value)),
-                subtitle: buildSubtitle(value: value),
-                trailing: value == selectedValue
-                    ? const Icon(
-                        CupertinoIcons.check_mark,
-                        color: CupertinoColors.activeBlue,
-                      )
-                    : null,
-                onTap: () => onSelected(value),
-              ),
-          ],
-        ),
-      ),
+    return GlassGroupedSection(
+      useOwnLayer: true,
+      quality: .minimal,
+      margin: EdgeInsets.zero,
+      shape: const LiquidRoundedSuperellipse(borderRadius: 26),
+      children: [
+        for (final value in values)
+          GlassListTile(
+            title: Text(labelBuilder(value: value)),
+            subtitle: buildSubtitle(value: value),
+            trailing: value == selectedValue
+                ? const Icon(
+                    CupertinoIcons.check_mark,
+                    color: CupertinoColors.activeBlue,
+                  )
+                : null,
+            onTap: () => onSelected(value),
+          ),
+      ],
     );
   }
 
