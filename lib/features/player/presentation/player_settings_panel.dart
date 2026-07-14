@@ -45,7 +45,6 @@ class PlayerSettingsPanel extends ConsumerWidget {
           quality: .minimal,
           margin: EdgeInsets.zero,
           shape: const LiquidRoundedSuperellipse(borderRadius: 26),
-          header: const Text('播放设置'),
           children: [
             SettingsNavigationTile(
               title: '画面比例',
@@ -407,7 +406,6 @@ class SettingsNavigationTile extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                color: CupertinoColors.systemGrey2,
                 fontSize: 13,
               ),
             ),
