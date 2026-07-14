@@ -6,7 +6,7 @@ import 'package:iptv/features/player/domain/player_settings.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:media_kit/media_kit.dart';
 
-class PlayerSettingsPanel extends ConsumerWidget {
+class PlayerSettingsPanel extends HookConsumerWidget {
   const PlayerSettingsPanel({super.key});
 
   @override

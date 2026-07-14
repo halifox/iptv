@@ -13,14 +13,14 @@
 
 ### 页面与文件
 
-- 完整页面或路由 Widget 必须继承 `HookConsumerWidget`；每个 Dart 文件最多定义一个此类页面，不同页面分文件存放。
-- 页面不得使用 `StatefulWidget`、`ConsumerStatefulWidget`、`State`、`ConsumerState` 或 `setState`。
-- 页面专用的组件、Provider 及相关状态、参数和 Notifier 可留在页面文件；跨页面或功能复用时必须拆到独立文件。
+- 完整页面、路由 Widget 和 Panel 必须继承 `HookConsumerWidget`；每个 Dart 文件最多定义一个此类页面或 Panel，不同页面和 Panel 分文件存放。
+- 页面和 Panel 不得使用 `StatefulWidget`、`ConsumerStatefulWidget`、`State`、`ConsumerState` 或 `setState`。
+- 页面或 Panel 专用的组件、Provider 及相关状态、参数和 Notifier 可留在各自文件；跨页面、Panel 或功能复用时必须拆到独立文件。
 - 无需 Hook 或 Provider 的非页面展示组件优先使用 `StatelessWidget`，不要无故改为 Consumer。
 
 ### 状态与生命周期
 
-- 页面局部 UI 状态使用 `flutter_hooks`；应用数据、异步请求、缓存和跨页面状态使用 Riverpod，并通过 `WidgetRef.watch/read/invalidate` 访问。
+- 页面和 Panel 的局部 UI 状态使用 `flutter_hooks`；应用数据、异步请求、缓存及跨页面或 Panel 状态使用 Riverpod，并通过 `WidgetRef.watch/read/invalidate` 访问。
 - 不得在 `build` 中直接发起网络请求。首次加载放入 Provider 或 `useEffect`；分页和用户操作由明确回调触发。
 - 生命周期资源优先由 Hook 自动释放；自定义监听须在 `useEffect` 清理函数中解除。
 - 异步操作后更新 Hook 状态前，须确认 Widget 仍处于挂载状态。
