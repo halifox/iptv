@@ -78,10 +78,12 @@ class PlayerSettingsPanel extends ConsumerWidget {
             SettingsAdjustmentSection(
               title: '红色调节',
               value: percentLabel(value: session.colorSettings.red),
-              sliderValue: session.colorSettings.red,
+              sliderValue: unitIntervalValue(
+                value: session.colorSettings.red,
+              ),
               min: 0,
-              max: 2,
-              divisions: 200,
+              max: 1,
+              divisions: 100,
               activeColor: CupertinoColors.systemRed,
               onChanged: (value) => notifier.setColorSettings(
                 value: session.colorSettings.copyWith(red: value),
@@ -90,10 +92,12 @@ class PlayerSettingsPanel extends ConsumerWidget {
             SettingsAdjustmentSection(
               title: '绿色调节',
               value: percentLabel(value: session.colorSettings.green),
-              sliderValue: session.colorSettings.green,
+              sliderValue: unitIntervalValue(
+                value: session.colorSettings.green,
+              ),
               min: 0,
-              max: 2,
-              divisions: 200,
+              max: 1,
+              divisions: 100,
               activeColor: CupertinoColors.systemGreen,
               onChanged: (value) => notifier.setColorSettings(
                 value: session.colorSettings.copyWith(green: value),
@@ -102,10 +106,12 @@ class PlayerSettingsPanel extends ConsumerWidget {
             SettingsAdjustmentSection(
               title: '蓝色调节',
               value: percentLabel(value: session.colorSettings.blue),
-              sliderValue: session.colorSettings.blue,
+              sliderValue: unitIntervalValue(
+                value: session.colorSettings.blue,
+              ),
               min: 0,
-              max: 2,
-              divisions: 200,
+              max: 1,
+              divisions: 100,
               activeColor: CupertinoColors.systemBlue,
               onChanged: (value) => notifier.setColorSettings(
                 value: session.colorSettings.copyWith(blue: value),
@@ -114,7 +120,9 @@ class PlayerSettingsPanel extends ConsumerWidget {
             SettingsAdjustmentSection(
               title: '灰度调节',
               value: percentLabel(value: session.colorSettings.grayscale),
-              sliderValue: session.colorSettings.grayscale,
+              sliderValue: unitIntervalValue(
+                value: session.colorSettings.grayscale,
+              ),
               min: 0,
               max: 1,
               divisions: 100,
@@ -125,16 +133,20 @@ class PlayerSettingsPanel extends ConsumerWidget {
             ),
             SettingsAdjustmentSection(
               title: '亮度调节',
-              value: signedPercentLabel(
+              value: brightnessPercentLabel(
                 value: session.colorSettings.brightness,
               ),
-              sliderValue: session.colorSettings.brightness,
-              min: -0.5,
-              max: 0.5,
+              sliderValue: brightnessPercentValue(
+                value: session.colorSettings.brightness,
+              ),
+              min: 0,
+              max: 100,
               divisions: 100,
               activeColor: CupertinoColors.white,
               onChanged: (value) => notifier.setColorSettings(
-                value: session.colorSettings.copyWith(brightness: value),
+                value: session.colorSettings.copyWith(
+                  brightness: brightnessFromPercent(value: value),
+                ),
               ),
             ),
             Align(
@@ -324,12 +336,25 @@ String videoFitLabel({required BoxFit fit}) {
 }
 
 String percentLabel({required double value}) {
-  return '${(value * 100).round()}%';
+  return '${(unitIntervalValue(value: value) * 100).round()}%';
 }
 
-String signedPercentLabel({required double value}) {
-  final percentage = (value * 100).round();
-  return '${percentage > 0 ? '+' : ''}$percentage%';
+double unitIntervalValue({required double value}) {
+  return value.clamp(0, 1).toDouble();
+}
+
+double brightnessPercentValue({required double value}) {
+  return (100 + value.clamp(-0.5, 0).toDouble() * 200)
+      .clamp(0, 100)
+      .toDouble();
+}
+
+double brightnessFromPercent({required double value}) {
+  return (value.clamp(0, 100).toDouble() - 100) / 200;
+}
+
+String brightnessPercentLabel({required double value}) {
+  return '${brightnessPercentValue(value: value).round()}%';
 }
 
 String videoTrackLabel({required VideoTrack track}) {
