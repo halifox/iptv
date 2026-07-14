@@ -34,7 +34,7 @@ class ChannelListPanel extends HookConsumerWidget {
     return GlassContainer(
       useOwnLayer: true,
       width: 200,
-      quality: .minimal,
+      quality: .premium,
       shape: const LiquidRoundedSuperellipse(borderRadius: 26),
       child: ShaderMask(
         shaderCallback: (Rect bounds) {

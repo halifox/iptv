@@ -33,7 +33,7 @@ class PlayerSettingsPanel extends HookConsumerWidget {
     return GlassContainer(
       width: 300,
       useOwnLayer: true,
-      quality: .minimal,
+      quality: .premium,
       margin: EdgeInsets.zero,
       shape: const LiquidRoundedSuperellipse(borderRadius: 26),
       child: SingleChildScrollView(
@@ -83,44 +83,50 @@ class PlayerSettingsPanel extends HookConsumerWidget {
             ),
             SettingsAdjustmentSection(
               title: '红色调节',
-              value: percentLabel(value: session.colorSettings.red),
-              sliderValue: unitIntervalValue(
+              value: colorPercentLabel(value: session.colorSettings.red),
+              sliderValue: colorPercentValue(
                 value: session.colorSettings.red,
               ),
               min: 0,
-              max: 1,
+              max: 100,
               divisions: 100,
               activeColor: CupertinoColors.systemRed,
               onChanged: (value) => notifier.setColorSettings(
-                value: session.colorSettings.copyWith(red: value),
+                value: session.colorSettings.copyWith(
+                  red: colorFromPercent(value: value),
+                ),
               ),
             ),
             SettingsAdjustmentSection(
               title: '绿色调节',
-              value: percentLabel(value: session.colorSettings.green),
-              sliderValue: unitIntervalValue(
+              value: colorPercentLabel(value: session.colorSettings.green),
+              sliderValue: colorPercentValue(
                 value: session.colorSettings.green,
               ),
               min: 0,
-              max: 1,
+              max: 100,
               divisions: 100,
               activeColor: CupertinoColors.systemGreen,
               onChanged: (value) => notifier.setColorSettings(
-                value: session.colorSettings.copyWith(green: value),
+                value: session.colorSettings.copyWith(
+                  green: colorFromPercent(value: value),
+                ),
               ),
             ),
             SettingsAdjustmentSection(
               title: '蓝色调节',
-              value: percentLabel(value: session.colorSettings.blue),
-              sliderValue: unitIntervalValue(
+              value: colorPercentLabel(value: session.colorSettings.blue),
+              sliderValue: colorPercentValue(
                 value: session.colorSettings.blue,
               ),
               min: 0,
-              max: 1,
+              max: 100,
               divisions: 100,
               activeColor: CupertinoColors.systemBlue,
               onChanged: (value) => notifier.setColorSettings(
-                value: session.colorSettings.copyWith(blue: value),
+                value: session.colorSettings.copyWith(
+                  blue: colorFromPercent(value: value),
+                ),
               ),
             ),
             SettingsAdjustmentSection(
@@ -254,7 +260,7 @@ class SettingsAdjustmentSection extends StatelessWidget {
         SettingsSectionTitle(title: title, value: value),
         GlassSlider(
           useOwnLayer: true,
-          quality: .minimal,
+          quality: .premium,
           value: sliderValue,
           min: min,
           max: max,
@@ -347,14 +353,24 @@ double unitIntervalValue({required double value}) {
   return value.clamp(0, 1).toDouble();
 }
 
+double colorPercentValue({required double value}) {
+  return value.clamp(0, 2).toDouble() * 50;
+}
+
+double colorFromPercent({required double value}) {
+  return value.clamp(0, 100).toDouble() / 50;
+}
+
+String colorPercentLabel({required double value}) {
+  return '${colorPercentValue(value: value).round()}%';
+}
+
 double brightnessPercentValue({required double value}) {
-  return (100 + value.clamp(-0.5, 0).toDouble() * 200)
-      .clamp(0, 100)
-      .toDouble();
+  return 50 + value.clamp(-0.5, 0.5).toDouble() * 100;
 }
 
 double brightnessFromPercent({required double value}) {
-  return (value.clamp(0, 100).toDouble() - 100) / 200;
+  return (value.clamp(0, 100).toDouble() - 50) / 100;
 }
 
 String brightnessPercentLabel({required double value}) {
