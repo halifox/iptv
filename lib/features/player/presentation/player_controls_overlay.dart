@@ -36,7 +36,7 @@ class PlayerControlsOverlay extends HookConsumerWidget {
       ),
     );
     final notifier = ref.read(playerSessionProvider.notifier);
-    final overlayState = useState(PlayerOverlayState.channelHint);
+    final overlayState = useState(PlayerOverlayState.hidden);
     final controlsTimer = useRef<Timer?>(null);
 
     void selectChannel({required int index}) {
@@ -84,13 +84,21 @@ class PlayerControlsOverlay extends HookConsumerWidget {
     }
 
     useEffect(() {
-      final timer = Timer(const Duration(seconds: 2), () {
-        if (context.mounted &&
-            overlayState.value == PlayerOverlayState.channelHint) {
-          overlayState.value = PlayerOverlayState.hidden;
+      Timer? timer;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!context.mounted ||
+            overlayState.value != PlayerOverlayState.hidden) {
+          return;
         }
+        overlayState.value = PlayerOverlayState.channelHint;
+        timer = Timer(const Duration(seconds: 2), () {
+          if (context.mounted &&
+              overlayState.value == PlayerOverlayState.channelHint) {
+            overlayState.value = PlayerOverlayState.hidden;
+          }
+        });
       });
-      return timer.cancel;
+      return () => timer?.cancel();
     }, const []);
 
     useEffect(() {
@@ -106,154 +114,197 @@ class PlayerControlsOverlay extends HookConsumerWidget {
           behavior: HitTestBehavior.opaque,
           onTap: handleBackgroundTap,
         ),
-        ...switch (overlayState.value) {
-          PlayerOverlayState.channelHint => [
-            Positioned(
-              left: 24,
-              top: 24,
-              child: ChannelIdentity(
-                channel: channel,
-                channelIndex: channelIndex,
-              ),
+        Positioned(
+          left: 24,
+          top: 24,
+          child: PlayerOverlayAnimatedSwitcher(
+            visible:
+                overlayState.value == PlayerOverlayState.channelHint || 
+                overlayState.value == PlayerOverlayState.controls,
+            hiddenOffset: const Offset(0, -1),
+            child: ChannelIdentity(
+              channel: channel,
+              channelIndex: channelIndex,
             ),
-          ],
-          PlayerOverlayState.hidden => const [],
-          PlayerOverlayState.controls => [
-            Positioned(
-              left: 24,
-              top: 24,
-              child: ChannelIdentity(
-                channel: channel,
-                channelIndex: channelIndex,
-              ),
+          ),
+        ),
+        Positioned(
+          right: 24,
+          top: 24,
+          child: PlayerOverlayAnimatedSwitcher(
+            visible: overlayState.value == PlayerOverlayState.controls,
+            hiddenOffset: const Offset(0, -1),
+            child: GlassIconButton(
+              icon: const Icon(CupertinoIcons.xmark),
+              onPressed: () => unawaited(SystemNavigator.pop()),
             ),
-            Positioned(
-              right: 24,
-              top: 24,
-              child: GlassIconButton(
-                icon: const Icon(CupertinoIcons.xmark),
-                onPressed: () => unawaited(SystemNavigator.pop()),
-              ),
-            ),
-            Positioned(
-              left: 24,
-              right: 24,
-              bottom: 16,
-              child: GlassContainer(
-                useOwnLayer: true,
-                shape: const LiquidRoundedSuperellipse(borderRadius: 44),
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-                child: Row(
-                  spacing: 8,
-                  children: [
-                    GlassIconButton(
-                      useOwnLayer: true,
-                      icon: const Icon(CupertinoIcons.backward_end),
-                      onPressed: () => selectChannel(
-                        index: (channelIndex - 1) % channels.length,
-                      ),
+          ),
+        ),
+        Positioned(
+          left: 24,
+          right: 24,
+          bottom: 16,
+          child: PlayerOverlayAnimatedSwitcher(
+            visible: overlayState.value == PlayerOverlayState.controls,
+            hiddenOffset: const Offset(0, 1),
+            child: GlassContainer(
+              useOwnLayer: true,
+              shape: const LiquidRoundedSuperellipse(borderRadius: 44),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+              child: Row(
+                spacing: 8,
+                children: [
+                  GlassIconButton(
+                    useOwnLayer: true,
+                    icon: const Icon(CupertinoIcons.backward_end),
+                    onPressed: () => selectChannel(
+                      index: (channelIndex - 1) % channels.length,
                     ),
-                    GlassIconButton(
-                      useOwnLayer: true,
-                      icon: Icon(
-                        playback.playing
-                            ? CupertinoIcons.pause
-                            : CupertinoIcons.play,
-                      ),
-                      onPressed: () {
-                        showControls();
-                        notifier.togglePlayback();
-                      },
+                  ),
+                  GlassIconButton(
+                    useOwnLayer: true,
+                    icon: Icon(
+                      playback.playing
+                          ? CupertinoIcons.pause
+                          : CupertinoIcons.play,
                     ),
-                    GlassIconButton(
-                      useOwnLayer: true,
-                      icon: const Icon(CupertinoIcons.forward_end),
-                      onPressed: () => selectChannel(
-                        index: (channelIndex + 1) % channels.length,
-                      ),
+                    onPressed: () {
+                      showControls();
+                      notifier.togglePlayback();
+                    },
+                  ),
+                  GlassIconButton(
+                    useOwnLayer: true,
+                    icon: const Icon(CupertinoIcons.forward_end),
+                    onPressed: () => selectChannel(
+                      index: (channelIndex + 1) % channels.length,
                     ),
-                    GlassContainer(
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
-                      shape: const LiquidRoundedSuperellipse(borderRadius: 44),
-                      child: Row(
-                        spacing: 8,
-                        children: [
-                          GestureDetector(
-                            onTap: () {},
-                            child: Icon(
-                              playback.volume == 0
-                                  ? CupertinoIcons.speaker_slash
-                                  : CupertinoIcons.speaker_2,
-                              color: CupertinoColors.white,
-                              size: 20,
-                            ),
+                  ),
+                  GlassContainer(
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    shape: const LiquidRoundedSuperellipse(borderRadius: 44),
+                    child: Row(
+                      spacing: 8,
+                      children: [
+                        GestureDetector(
+                          onTap: () {},
+                          child: Icon(
+                            playback.volume == 0
+                                ? CupertinoIcons.speaker_slash
+                                : CupertinoIcons.speaker_2,
+                            color: CupertinoColors.white,
+                            size: 20,
                           ),
-                          SizedBox(
-                            width: 190,
-                            child: GlassSlider(
-                              useOwnLayer: true,
-                              value: playback.volume.clamp(0, 100).toDouble(),
-                              min: 0,
-                              max: 100,
-                              onChangeStart: (value) =>
-                                  showControls(keepVisible: true),
-                              onChanged: (value) =>
-                                  notifier.setVolume(value: value),
-                              onChangeEnd: (value) => showControls(),
-                            ),
+                        ),
+                        SizedBox(
+                          width: 190,
+                          child: GlassSlider(
+                            useOwnLayer: true,
+                            value: playback.volume.clamp(0, 100).toDouble(),
+                            min: 0,
+                            max: 100,
+                            onChangeStart: (value) =>
+                                showControls(keepVisible: true),
+                            onChanged: (value) =>
+                                notifier.setVolume(value: value),
+                            onChangeEnd: (value) => showControls(),
                           ),
-                          SizedBox(
-                            width: 42,
-                            child: Text(
-                              '${playback.volume.round()}%',
-                              textAlign: TextAlign.right,
-                              style: const TextStyle(fontSize: 12),
-                            ),
+                        ),
+                        SizedBox(
+                          width: 42,
+                          child: Text(
+                            '${playback.volume.round()}%',
+                            textAlign: TextAlign.right,
+                            style: const TextStyle(fontSize: 12),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-
-                    const Spacer(),
-                    GlassIconButton(
-                      useOwnLayer: true,
-                      icon: const Icon(CupertinoIcons.list_bullet),
-                      onPressed: () =>
-                          openPanel(panel: PlayerOverlayState.channels),
-                    ),
-                    GlassIconButton(
-                      useOwnLayer: true,
-                      icon: const Icon(CupertinoIcons.settings),
-                      onPressed: () =>
-                          openPanel(panel: PlayerOverlayState.settings),
-                    ),
-                  ],
-                ),
+                  ),
+                  const Spacer(),
+                  GlassIconButton(
+                    useOwnLayer: true,
+                    icon: const Icon(CupertinoIcons.list_bullet),
+                    onPressed: () =>
+                        openPanel(panel: PlayerOverlayState.channels),
+                  ),
+                  GlassIconButton(
+                    useOwnLayer: true,
+                    icon: const Icon(CupertinoIcons.settings),
+                    onPressed: () =>
+                        openPanel(panel: PlayerOverlayState.settings),
+                  ),
+                ],
               ),
             ),
-          ],
-          PlayerOverlayState.channels => [
-            Positioned(
-              top: 16,
-              right: 16,
-              bottom: 16,
-              child: ChannelListPanel(
-                channels: channels,
-                channelIndex: channelIndex,
-                onSelected: (index) => selectChannel(index: index),
-              ),
+          ),
+        ),
+        Positioned(
+          top: 16,
+          right: 16,
+          bottom: 16,
+          child: PlayerOverlayAnimatedSwitcher(
+            visible: overlayState.value == PlayerOverlayState.channels,
+            hiddenOffset: const Offset(1, 0),
+            child: ChannelListPanel(
+              channels: channels,
+              channelIndex: channelIndex,
+              onSelected: (index) => selectChannel(index: index),
             ),
-          ],
-          PlayerOverlayState.settings => [
-            Positioned(
-              top: 16,
-              right: 16,
-              bottom: 16,
-              child: const PlayerSettingsPanel(),
-            ),
-          ],
-        },
+          ),
+        ),
+        Positioned(
+          top: 16,
+          right: 16,
+          bottom: 16,
+          child: PlayerOverlayAnimatedSwitcher(
+            visible: overlayState.value == PlayerOverlayState.settings,
+            hiddenOffset: const Offset(1, 0),
+            child: const PlayerSettingsPanel(),
+          ),
+        ),
       ],
+    );
+  }
+}
+
+class PlayerOverlayAnimatedSwitcher extends StatelessWidget {
+  const PlayerOverlayAnimatedSwitcher({
+    required this.visible,
+    required this.hiddenOffset,
+    required this.child,
+    super.key,
+  });
+
+  final bool visible;
+  final Offset hiddenOffset;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      ignoring: !visible,
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 220),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        transitionBuilder: (child, animation) {
+          return FadeTransition(
+            opacity: animation,
+            child: SlideTransition(
+              position: Tween<Offset>(
+                begin: hiddenOffset,
+                end: Offset.zero,
+              ).animate(animation),
+              child: child,
+            ),
+          );
+        },
+        child: visible
+            ? KeyedSubtree(key: const ValueKey('visible'), child: child)
+            : const SizedBox.shrink(key: ValueKey('hidden')),
+      ),
     );
   }
 }
