@@ -23,6 +23,12 @@ class PlayerSettingsPanel extends ConsumerWidget {
       tracks: audioTracks,
     );
     final notifier = ref.read(playerSessionProvider.notifier);
+    final settingsAreDefault =
+        session.videoFit == BoxFit.contain &&
+        session.decodeMode == PlayerDecodeMode.automatic &&
+        videoTrack.id == 'auto' &&
+        audioTrack.id == 'auto' &&
+        session.colorSettings.isDefault;
 
     return GlassContainer(
       width: 300,
@@ -152,12 +158,10 @@ class PlayerSettingsPanel extends ConsumerWidget {
             Align(
               alignment: Alignment.centerRight,
               child: GlassChip(
-                label: '恢复默认调色',
+                label: '恢复默认设置',
                 icon: const Icon(CupertinoIcons.arrow_counterclockwise),
                 useOwnLayer: true,
-                onTap: session.colorSettings.isDefault
-                    ? null
-                    : notifier.resetColorSettings,
+                onTap: settingsAreDefault ? null : notifier.resetSettings,
               ),
             ),
           ],
@@ -299,14 +303,14 @@ class SettingsSectionTitle extends StatelessWidget {
 
 List<VideoTrack> availableVideoTracks({required PlayerSessionState session}) {
   final values = session.tracks.video
-      .where((value) => value.id != 'auto' && value.id != 'no')
+      .where((value) => value.id != 'no')
       .toList(growable: false);
   return values.isEmpty ? [session.track.video] : values;
 }
 
 List<AudioTrack> availableAudioTracks({required PlayerSessionState session}) {
   final values = session.tracks.audio
-      .where((value) => value.id != 'auto' && value.id != 'no')
+      .where((value) => value.id != 'no')
       .toList(growable: false);
   return values.isEmpty ? [session.track.audio] : values;
 }

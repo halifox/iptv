@@ -148,8 +148,17 @@ class PlayerSessionNotifier extends Notifier<PlayerSessionState> {
     state = state.copyWith(colorSettings: value);
   }
 
-  void resetColorSettings() {
-    state = state.copyWith(colorSettings: const VideoColorSettings());
+  void resetSettings() {
+    state = state.copyWith(
+      videoFit: BoxFit.contain,
+      decodeMode: PlayerDecodeMode.automatic,
+      colorSettings: const VideoColorSettings(),
+    );
+    final player = activePlayer;
+    if (player != null) {
+      unawaited(player.setVideoTrack(VideoTrack.auto()));
+      unawaited(player.setAudioTrack(AudioTrack.auto()));
+    }
   }
 
   void setVideoTrack({required VideoTrack value}) {
