@@ -37,14 +37,14 @@ class PlayerSettingsPanel extends ConsumerWidget {
       tracks: audioTracks,
     );
 
-    return SizedBox(
+    return GlassContainer(
       width: 340,
+      useOwnLayer: true,
+      quality: .minimal,
+      margin: EdgeInsets.zero,
+      shape: const LiquidRoundedSuperellipse(borderRadius: 26),
       child: SingleChildScrollView(
-        child: GlassGroupedSection(
-          useOwnLayer: true,
-          quality: .minimal,
-          margin: EdgeInsets.zero,
-          shape: const LiquidRoundedSuperellipse(borderRadius: 26),
+        child: Column(
           children: [
             SettingsNavigationTile(
               title: '画面比例',
@@ -129,9 +129,14 @@ class PlayerSettingDetailPanel extends ConsumerWidget {
     final videoTracks = availableVideoTracks(session: session);
     final audioTracks = availableAudioTracks(session: session);
 
-    return SizedBox(
+    return GlassContainer(
       width: 340,
+      useOwnLayer: true,
+      quality: .minimal,
+      margin: EdgeInsets.zero,
+      shape: const LiquidRoundedSuperellipse(borderRadius: 26),
       child: SingleChildScrollView(
+        physics: AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
         child: switch (section) {
           PlayerSettingSection.videoFit => SettingsChoicePanel<BoxFit>(
             title: '画面比例',
@@ -269,31 +274,15 @@ class PlayerSettingDetailPanel extends ConsumerWidget {
     required Color activeColor,
     required ValueChanged<double> onChanged,
   }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SettingsBackTile(title: title, onTap: onClose),
-        const SizedBox(height: 10),
-        GlassListTile.standalone(
-          title: Text(title),
-          trailing: Text(valueLabel),
-          quality: .minimal,
-        ),
-        const SizedBox(height: 18),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: GlassSlider(
-            useOwnLayer: true,
-            value: value,
-            min: min,
-            max: max,
-            divisions: divisions,
-            label: valueLabel,
-            activeColor: activeColor,
-            onChanged: onChanged,
-          ),
-        ),
-      ],
+    return GlassSlider(
+      useOwnLayer: true,
+      value: value,
+      min: min,
+      max: max,
+      divisions: divisions,
+      label: valueLabel,
+      activeColor: activeColor,
+      onChanged: onChanged,
     );
   }
 }
@@ -323,11 +312,7 @@ class SettingsChoicePanel<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GlassGroupedSection(
-      useOwnLayer: true,
-      quality: .minimal,
-      margin: EdgeInsets.zero,
-      shape: const LiquidRoundedSuperellipse(borderRadius: 26),
+    return Column(
       children: [
         for (final value in values)
           GlassListTile(
