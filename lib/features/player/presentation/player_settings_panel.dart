@@ -6,22 +6,8 @@ import 'package:iptv/features/player/domain/player_settings.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:media_kit/media_kit.dart';
 
-enum PlayerSettingSection {
-  videoFit,
-  videoTrack,
-  audioTrack,
-  decodeMode,
-  red,
-  green,
-  blue,
-  grayscale,
-  brightness,
-}
-
 class PlayerSettingsPanel extends ConsumerWidget {
-  const PlayerSettingsPanel({required this.onOpenDetail, super.key});
-
-  final ValueChanged<PlayerSettingSection> onOpenDetail;
+  const PlayerSettingsPanel({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -36,74 +22,131 @@ class PlayerSettingsPanel extends ConsumerWidget {
       session: session,
       tracks: audioTracks,
     );
+    final notifier = ref.read(playerSessionProvider.notifier);
 
     return GlassContainer(
-      width: 340,
+      width: 300,
       useOwnLayer: true,
       quality: .minimal,
       margin: EdgeInsets.zero,
       shape: const LiquidRoundedSuperellipse(borderRadius: 26),
       child: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        padding: const EdgeInsets.fromLTRB(18, 20, 18, 22),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 22,
           children: [
-            SettingsNavigationTile(
+            SettingsChoiceSection<BoxFit>(
               title: '画面比例',
-              value: videoFitLabel(fit: session.videoFit),
-              onTap: () => onOpenDetail(PlayerSettingSection.videoFit),
+              values: const [BoxFit.contain, BoxFit.cover],
+              selectedValue: session.videoFit,
+              labelBuilder: ({required BoxFit value}) =>
+                  videoFitLabel(fit: value),
+              onSelected: (value) => notifier.setVideoFit(value: value),
             ),
-            SettingsNavigationTile(
+            SettingsChoiceSection<VideoTrack>(
               title: '视频轨',
-              value: videoTrackLabel(track: videoTrack),
-              subtitle: videoTrackDetails(track: videoTrack),
-              onTap: () => onOpenDetail(PlayerSettingSection.videoTrack),
+              values: videoTracks,
+              selectedValue: videoTrack,
+              labelBuilder: ({required VideoTrack value}) =>
+                  videoTrackLabel(track: value),
+              onSelected: (value) => notifier.setVideoTrack(value: value),
             ),
-            SettingsNavigationTile(
+            SettingsChoiceSection<AudioTrack>(
               title: '音频轨',
-              value: audioTrackLabel(track: audioTrack),
-              subtitle: audioTrackDetails(track: audioTrack),
-              onTap: () => onOpenDetail(PlayerSettingSection.audioTrack),
+              values: audioTracks,
+              selectedValue: audioTrack,
+              labelBuilder: ({required AudioTrack value}) =>
+                  audioTrackLabel(track: value),
+              onSelected: (value) => notifier.setAudioTrack(value: value),
             ),
-            SettingsNavigationTile(
+            SettingsChoiceSection<PlayerDecodeMode>(
               title: '解码方式',
-              value: kIsWeb ? '浏览器自动' : session.decodeMode.label,
-              subtitle: kIsWeb ? 'Web 平台由浏览器决定解码方式' : null,
-              onTap: kIsWeb
+              values: kIsWeb
+                  ? const [PlayerDecodeMode.automatic]
+                  : PlayerDecodeMode.values,
+              selectedValue: kIsWeb
+                  ? PlayerDecodeMode.automatic
+                  : session.decodeMode,
+              labelBuilder: ({required PlayerDecodeMode value}) =>
+                  kIsWeb ? '浏览器自动' : value.label,
+              onSelected: kIsWeb
                   ? null
-                  : () => onOpenDetail(PlayerSettingSection.decodeMode),
+                  : (value) => notifier.setDecodeMode(value: value),
             ),
-            SettingsNavigationTile(
+            SettingsAdjustmentSection(
               title: '红色调节',
               value: percentLabel(value: session.colorSettings.red),
-              onTap: () => onOpenDetail(PlayerSettingSection.red),
+              sliderValue: session.colorSettings.red,
+              min: 0,
+              max: 2,
+              divisions: 200,
+              activeColor: CupertinoColors.systemRed,
+              onChanged: (value) => notifier.setColorSettings(
+                value: session.colorSettings.copyWith(red: value),
+              ),
             ),
-            SettingsNavigationTile(
+            SettingsAdjustmentSection(
               title: '绿色调节',
               value: percentLabel(value: session.colorSettings.green),
-              onTap: () => onOpenDetail(PlayerSettingSection.green),
+              sliderValue: session.colorSettings.green,
+              min: 0,
+              max: 2,
+              divisions: 200,
+              activeColor: CupertinoColors.systemGreen,
+              onChanged: (value) => notifier.setColorSettings(
+                value: session.colorSettings.copyWith(green: value),
+              ),
             ),
-            SettingsNavigationTile(
+            SettingsAdjustmentSection(
               title: '蓝色调节',
               value: percentLabel(value: session.colorSettings.blue),
-              onTap: () => onOpenDetail(PlayerSettingSection.blue),
+              sliderValue: session.colorSettings.blue,
+              min: 0,
+              max: 2,
+              divisions: 200,
+              activeColor: CupertinoColors.systemBlue,
+              onChanged: (value) => notifier.setColorSettings(
+                value: session.colorSettings.copyWith(blue: value),
+              ),
             ),
-            SettingsNavigationTile(
+            SettingsAdjustmentSection(
               title: '灰度调节',
               value: percentLabel(value: session.colorSettings.grayscale),
-              onTap: () => onOpenDetail(PlayerSettingSection.grayscale),
+              sliderValue: session.colorSettings.grayscale,
+              min: 0,
+              max: 1,
+              divisions: 100,
+              activeColor: CupertinoColors.systemGrey,
+              onChanged: (value) => notifier.setColorSettings(
+                value: session.colorSettings.copyWith(grayscale: value),
+              ),
             ),
-            SettingsNavigationTile(
+            SettingsAdjustmentSection(
               title: '亮度调节',
               value: signedPercentLabel(
                 value: session.colorSettings.brightness,
               ),
-              onTap: () => onOpenDetail(PlayerSettingSection.brightness),
+              sliderValue: session.colorSettings.brightness,
+              min: -0.5,
+              max: 0.5,
+              divisions: 100,
+              activeColor: CupertinoColors.white,
+              onChanged: (value) => notifier.setColorSettings(
+                value: session.colorSettings.copyWith(brightness: value),
+              ),
             ),
-            GlassListTile(
-              title: const Text('恢复默认调色'),
-              trailing: const Icon(CupertinoIcons.arrow_counterclockwise),
-              onTap: session.colorSettings.isDefault
-                  ? null
-                  : ref.read(playerSessionProvider.notifier).resetColorSettings,
+            Align(
+              alignment: Alignment.centerRight,
+              child: GlassChip(
+                label: '恢复默认调色',
+                icon: const Icon(CupertinoIcons.arrow_counterclockwise),
+                useOwnLayer: true,
+                onTap: session.colorSettings.isDefault
+                    ? null
+                    : notifier.resetColorSettings,
+              ),
             ),
           ],
         ),
@@ -112,193 +155,15 @@ class PlayerSettingsPanel extends ConsumerWidget {
   }
 }
 
-class PlayerSettingDetailPanel extends ConsumerWidget {
-  const PlayerSettingDetailPanel({
-    required this.section,
-    required this.onClose,
-    super.key,
-  });
-
-  final PlayerSettingSection section;
-  final VoidCallback onClose;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final session = ref.watch(playerSessionProvider);
-    final notifier = ref.read(playerSessionProvider.notifier);
-    final videoTracks = availableVideoTracks(session: session);
-    final audioTracks = availableAudioTracks(session: session);
-
-    return GlassContainer(
-      width: 340,
-      useOwnLayer: true,
-      quality: .minimal,
-      margin: EdgeInsets.zero,
-      shape: const LiquidRoundedSuperellipse(borderRadius: 26),
-      child: SingleChildScrollView(
-        physics: AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
-        child: switch (section) {
-          PlayerSettingSection.videoFit => SettingsChoicePanel<BoxFit>(
-            title: '画面比例',
-            values: const [BoxFit.contain, BoxFit.cover],
-            selectedValue: session.videoFit,
-            labelBuilder: ({required BoxFit value}) =>
-                videoFitLabel(fit: value),
-            onClose: onClose,
-            onSelected: (value) {
-              notifier.setVideoFit(value: value);
-              onClose();
-            },
-          ),
-          PlayerSettingSection.videoTrack => SettingsChoicePanel<VideoTrack>(
-            title: '视频轨',
-            values: videoTracks,
-            selectedValue: selectedVideoTrack(
-              session: session,
-              tracks: videoTracks,
-            ),
-            labelBuilder: ({required VideoTrack value}) =>
-                videoTrackLabel(track: value),
-            subtitleBuilder: ({required VideoTrack value}) =>
-                videoTrackDetails(track: value),
-            onClose: onClose,
-            onSelected: (value) {
-              notifier.setVideoTrack(value: value);
-              onClose();
-            },
-          ),
-          PlayerSettingSection.audioTrack => SettingsChoicePanel<AudioTrack>(
-            title: '音频轨',
-            values: audioTracks,
-            selectedValue: selectedAudioTrack(
-              session: session,
-              tracks: audioTracks,
-            ),
-            labelBuilder: ({required AudioTrack value}) =>
-                audioTrackLabel(track: value),
-            subtitleBuilder: ({required AudioTrack value}) =>
-                audioTrackDetails(track: value),
-            onClose: onClose,
-            onSelected: (value) {
-              notifier.setAudioTrack(value: value);
-              onClose();
-            },
-          ),
-          PlayerSettingSection.decodeMode =>
-            SettingsChoicePanel<PlayerDecodeMode>(
-              title: '解码方式',
-              values: PlayerDecodeMode.values,
-              selectedValue: session.decodeMode,
-              labelBuilder: ({required PlayerDecodeMode value}) => value.label,
-              subtitleBuilder: decodeModeDescription,
-              onClose: onClose,
-              onSelected: (value) {
-                notifier.setDecodeMode(value: value);
-                onClose();
-              },
-            ),
-          PlayerSettingSection.red => buildAdjustment(
-            title: '红色调节',
-            value: session.colorSettings.red,
-            min: 0,
-            max: 2,
-            divisions: 200,
-            valueLabel: percentLabel(value: session.colorSettings.red),
-            activeColor: CupertinoColors.systemRed,
-            onChanged: (value) => notifier.setColorSettings(
-              value: session.colorSettings.copyWith(red: value),
-            ),
-          ),
-          PlayerSettingSection.green => buildAdjustment(
-            title: '绿色调节',
-            value: session.colorSettings.green,
-            min: 0,
-            max: 2,
-            divisions: 200,
-            valueLabel: percentLabel(value: session.colorSettings.green),
-            activeColor: CupertinoColors.systemGreen,
-            onChanged: (value) => notifier.setColorSettings(
-              value: session.colorSettings.copyWith(green: value),
-            ),
-          ),
-          PlayerSettingSection.blue => buildAdjustment(
-            title: '蓝色调节',
-            value: session.colorSettings.blue,
-            min: 0,
-            max: 2,
-            divisions: 200,
-            valueLabel: percentLabel(value: session.colorSettings.blue),
-            activeColor: CupertinoColors.systemBlue,
-            onChanged: (value) => notifier.setColorSettings(
-              value: session.colorSettings.copyWith(blue: value),
-            ),
-          ),
-          PlayerSettingSection.grayscale => buildAdjustment(
-            title: '灰度调节',
-            value: session.colorSettings.grayscale,
-            min: 0,
-            max: 1,
-            divisions: 100,
-            valueLabel: percentLabel(value: session.colorSettings.grayscale),
-            activeColor: CupertinoColors.systemGrey,
-            onChanged: (value) => notifier.setColorSettings(
-              value: session.colorSettings.copyWith(grayscale: value),
-            ),
-          ),
-          PlayerSettingSection.brightness => buildAdjustment(
-            title: '亮度调节',
-            value: session.colorSettings.brightness,
-            min: -0.5,
-            max: 0.5,
-            divisions: 100,
-            valueLabel: signedPercentLabel(
-              value: session.colorSettings.brightness,
-            ),
-            activeColor: CupertinoColors.white,
-            onChanged: (value) => notifier.setColorSettings(
-              value: session.colorSettings.copyWith(brightness: value),
-            ),
-          ),
-        },
-      ),
-    );
-  }
-
-  Widget buildAdjustment({
-    required String title,
-    required double value,
-    required double min,
-    required double max,
-    required int divisions,
-    required String valueLabel,
-    required Color activeColor,
-    required ValueChanged<double> onChanged,
-  }) {
-    return GlassSlider(
-      useOwnLayer: true,
-      value: value,
-      min: min,
-      max: max,
-      divisions: divisions,
-      label: valueLabel,
-      activeColor: activeColor,
-      onChanged: onChanged,
-    );
-  }
-}
-
 typedef SettingsLabelBuilder<T> = String Function({required T value});
-typedef SettingsSubtitleBuilder<T> = String? Function({required T value});
 
-class SettingsChoicePanel<T> extends StatelessWidget {
-  const SettingsChoicePanel({
+class SettingsChoiceSection<T> extends StatelessWidget {
+  const SettingsChoiceSection({
     required this.title,
     required this.values,
     required this.selectedValue,
     required this.labelBuilder,
-    required this.onClose,
     required this.onSelected,
-    this.subtitleBuilder,
     super.key,
   });
 
@@ -306,89 +171,116 @@ class SettingsChoicePanel<T> extends StatelessWidget {
   final List<T> values;
   final T selectedValue;
   final SettingsLabelBuilder<T> labelBuilder;
-  final SettingsSubtitleBuilder<T>? subtitleBuilder;
-  final VoidCallback onClose;
-  final ValueChanged<T> onSelected;
+  final ValueChanged<T>? onSelected;
 
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 10,
       children: [
-        for (final value in values)
-          GlassListTile(
-            title: Text(labelBuilder(value: value)),
-            subtitle: buildSubtitle(value: value),
-            trailing: value == selectedValue
-                ? const Icon(
-                    CupertinoIcons.check_mark,
-                    color: CupertinoColors.activeBlue,
-                  )
-                : null,
-            onTap: () => onSelected(value),
+        SettingsSectionTitle(title: title),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          physics: const BouncingScrollPhysics(),
+          child: Row(
+            spacing: 8,
+            children: [
+              for (final value in values)
+                GlassChip(
+                  label: labelBuilder(value: value),
+                  selected: value == selectedValue,
+                  selectedColor: CupertinoColors.activeBlue.withValues(
+                    alpha: 0.42,
+                  ),
+                  useOwnLayer: true,
+                  quality: .minimal,
+                  onTap: onSelected == null
+                      ? null
+                      : () => onSelected!(value),
+                ),
+            ],
           ),
+        ),
       ],
     );
   }
-
-  Widget? buildSubtitle({required T value}) {
-    final subtitle = subtitleBuilder?.call(value: value);
-    return subtitle == null ? null : Text(subtitle);
-  }
 }
 
-class SettingsBackTile extends StatelessWidget {
-  const SettingsBackTile({required this.title, required this.onTap, super.key});
-
-  final String title;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GlassListTile.standalone(
-      quality: .minimal,
-      leading: const Icon(CupertinoIcons.chevron_back),
-      title: Text(title),
-      onTap: onTap,
-    );
-  }
-}
-
-class SettingsNavigationTile extends StatelessWidget {
-  const SettingsNavigationTile({
+class SettingsAdjustmentSection extends StatelessWidget {
+  const SettingsAdjustmentSection({
     required this.title,
     required this.value,
-    required this.onTap,
-    this.subtitle,
+    required this.sliderValue,
+    required this.min,
+    required this.max,
+    required this.divisions,
+    required this.activeColor,
+    required this.onChanged,
     super.key,
   });
 
   final String title;
   final String value;
-  final String? subtitle;
-  final VoidCallback? onTap;
+  final double sliderValue;
+  final double min;
+  final double max;
+  final int divisions;
+  final Color activeColor;
+  final ValueChanged<double> onChanged;
 
   @override
   Widget build(BuildContext context) {
-    return GlassListTile(
-      title: Text(title),
-      subtitle: subtitle == null ? null : Text(subtitle!),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 150),
-            child: Text(
-              value,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 13),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 10,
+      children: [
+        SettingsSectionTitle(title: title, value: value),
+        GlassSlider(
+          useOwnLayer: true,
+          quality: .minimal,
+          value: sliderValue,
+          min: min,
+          max: max,
+          divisions: divisions,
+          label: value,
+          activeColor: activeColor,
+          onChanged: onChanged,
+        ),
+      ],
+    );
+  }
+}
+
+class SettingsSectionTitle extends StatelessWidget {
+  const SettingsSectionTitle({
+    required this.title,
+    this.value,
+    super.key,
+  });
+
+  final String title;
+  final String? value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            title,
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+          ),
+        ),
+        if (value case final currentValue?)
+          Text(
+            currentValue,
+            style: const TextStyle(
+              fontSize: 13,
+              color: CupertinoColors.systemGrey2,
             ),
           ),
-          const SizedBox(width: 4),
-          if (onTap != null) GlassListTile.chevron,
-        ],
-      ),
-      onTap: onTap,
+      ],
     );
   }
 }
@@ -440,13 +332,6 @@ String signedPercentLabel({required double value}) {
   return '${percentage > 0 ? '+' : ''}$percentage%';
 }
 
-String decodeModeDescription({required PlayerDecodeMode value}) {
-  return switch (value) {
-    PlayerDecodeMode.automatic => '优先使用硬件解码，不支持时自动回退',
-    PlayerDecodeMode.software => '兼容性更好，但更耗电且可能导致设备发热',
-  };
-}
-
 String videoTrackLabel({required VideoTrack track}) {
   if (track.id == 'auto') {
     return '自动检测';
@@ -466,25 +351,6 @@ String videoTrackLabel({required VideoTrack track}) {
     return codec.toUpperCase();
   }
   return '视频轨 ${track.id}';
-}
-
-String? videoTrackDetails({required VideoTrack track}) {
-  final values = <String>[];
-  if (track.w != null && track.h != null) {
-    values.add('${track.w}×${track.h}');
-  }
-  final codec = track.codec?.trim();
-  if (codec != null && codec.isNotEmpty) {
-    values.add(codec.toUpperCase());
-  }
-  if (track.fps != null) {
-    values.add('${track.fps!.toStringAsFixed(1)} fps');
-  }
-  final decoder = track.decoder?.trim();
-  if (decoder != null && decoder.isNotEmpty) {
-    values.add(decoder);
-  }
-  return values.isEmpty ? null : values.toSet().join(' · ');
 }
 
 String audioTrackLabel({required AudioTrack track}) {
@@ -507,29 +373,4 @@ String audioTrackLabel({required AudioTrack track}) {
     return codec.toUpperCase();
   }
   return '音频轨 ${track.id}';
-}
-
-String? audioTrackDetails({required AudioTrack track}) {
-  final values = <String>[];
-  final language = track.language?.trim();
-  if (language != null && language.isNotEmpty) {
-    values.add(language);
-  }
-  final codec = track.codec?.trim();
-  if (codec != null && codec.isNotEmpty) {
-    values.add(codec.toUpperCase());
-  }
-  if (track.channels != null && track.channels!.isNotEmpty) {
-    values.add(track.channels!);
-  } else if (track.channelscount != null) {
-    values.add('${track.channelscount} 声道');
-  }
-  if (track.samplerate != null) {
-    values.add('${(track.samplerate! / 1000).toStringAsFixed(1)} kHz');
-  }
-  final decoder = track.decoder?.trim();
-  if (decoder != null && decoder.isNotEmpty) {
-    values.add(decoder);
-  }
-  return values.isEmpty ? null : values.toSet().join(' · ');
 }

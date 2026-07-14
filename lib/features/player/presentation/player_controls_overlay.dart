@@ -16,7 +16,6 @@ enum PlayerOverlayState {
   controls,
   channels,
   settings,
-  settingDetail,
 }
 
 class PlayerControlsOverlay extends HookConsumerWidget {
@@ -37,7 +36,6 @@ class PlayerControlsOverlay extends HookConsumerWidget {
     );
     final notifier = ref.read(playerSessionProvider.notifier);
     final overlayState = useState(PlayerOverlayState.channelHint);
-    final selectedSetting = useState<PlayerSettingSection?>(null);
     final controlsTimer = useRef<Timer?>(null);
 
     void selectChannel({required int index}) {
@@ -65,21 +63,7 @@ class PlayerControlsOverlay extends HookConsumerWidget {
 
     void openPanel({required PlayerOverlayState panel}) {
       controlsTimer.value?.cancel();
-      if (panel == PlayerOverlayState.settings) {
-        selectedSetting.value = null;
-      }
       overlayState.value = panel;
-    }
-
-    void openSettingDetail({required PlayerSettingSection section}) {
-      controlsTimer.value?.cancel();
-      selectedSetting.value = section;
-      overlayState.value = PlayerOverlayState.settingDetail;
-    }
-
-    void closeSettingDetail() {
-      selectedSetting.value = null;
-      overlayState.value = PlayerOverlayState.settings;
     }
 
     void handleBackgroundTap() {
@@ -87,9 +71,6 @@ class PlayerControlsOverlay extends HookConsumerWidget {
         case PlayerOverlayState.channels:
         case PlayerOverlayState.settings:
           showControls();
-          return;
-        case PlayerOverlayState.settingDetail:
-          closeSettingDetail();
           return;
         case PlayerOverlayState.controls:
           hideControls();
@@ -267,23 +248,8 @@ class PlayerControlsOverlay extends HookConsumerWidget {
               top: 16,
               right: 16,
               bottom: 16,
-              child: PlayerSettingsPanel(
-                onOpenDetail: (section) =>
-                    openSettingDetail(section: section),
-              ),
+              child: const PlayerSettingsPanel(),
             ),
-          ],
-          PlayerOverlayState.settingDetail => [
-            if (selectedSetting.value case final setting?)
-              Positioned(
-                top: 16,
-                right: 16,
-                bottom: 16,
-                child: PlayerSettingDetailPanel(
-                  section: setting,
-                  onClose: closeSettingDetail,
-                ),
-              ),
           ],
         },
       ],
