@@ -329,7 +329,7 @@ class ChannelIdentity extends StatelessWidget {
       alignment: .center,
       shape: const LiquidRoundedSuperellipse(borderRadius: 44),
       child: Text(
-        "${(channelIndex + 1).toString().padLeft(3, '0')} ${channel.name}",
+        "#${(channelIndex + 1).toString().padLeft(3, '0')} ${channel.name}",
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
