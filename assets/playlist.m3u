@@ -1,0 +1,307 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="CCTV1" tvg-logo="" group-title="湖南电信IPTV",CCTV1
+http://example.com/rtp/239.76.253.151:9000
+#EXTINF:-1 tvg-id="CCTV2" tvg-logo="" group-title="湖南电信IPTV",CCTV2
+http://example.com/rtp/239.76.253.152:9000
+#EXTINF:-1 tvg-id="CCTV3" tvg-logo="" group-title="湖南电信IPTV",CCTV3
+http://example.com/rtp/239.76.253.153:9000
+#EXTINF:-1 tvg-id="CCTV4" tvg-logo="" group-title="湖南电信IPTV",CCTV4
+http://example.com/rtp/239.76.253.154:9000
+#EXTINF:-1 tvg-id="CCTV4欧洲" tvg-logo="" group-title="湖南电信IPTV",CCTV4欧洲
+http://example.com/rtp/239.76.253.95:9000
+#EXTINF:-1 tvg-id="CCTV4美洲" tvg-logo="" group-title="湖南电信IPTV",CCTV4美洲
+http://example.com/rtp/239.76.253.96:9000
+#EXTINF:-1 tvg-id="CCTV5" tvg-logo="" group-title="湖南电信IPTV",CCTV5
+http://example.com/rtp/239.76.253.155:9000
+#EXTINF:-1 tvg-id="CCTV5" tvg-logo="" group-title="湖南电信IPTV",CCTV5
+http://example.com/rtp/239.76.254.214:9000
+#EXTINF:-1 tvg-id="CCTV5+" tvg-logo="" group-title="湖南电信IPTV",CCTV5+
+http://example.com/rtp/239.76.254.215:9000
+#EXTINF:-1 tvg-id="CCTV6" tvg-logo="" group-title="湖南电信IPTV",CCTV6
+http://example.com/rtp/239.76.253.156:9000
+#EXTINF:-1 tvg-id="CCTV7" tvg-logo="" group-title="湖南电信IPTV",CCTV7
+http://example.com/rtp/239.76.253.157:9000
+#EXTINF:-1 tvg-id="CCTV8" tvg-logo="" group-title="湖南电信IPTV",CCTV8
+http://example.com/rtp/239.76.253.158:9000
+#EXTINF:-1 tvg-id="CCTV9" tvg-logo="" group-title="湖南电信IPTV",CCTV9
+http://example.com/rtp/239.76.253.159:9000
+#EXTINF:-1 tvg-id="CCTV10" tvg-logo="" group-title="湖南电信IPTV",CCTV10
+http://example.com/rtp/239.76.253.160:9000
+#EXTINF:-1 tvg-id="CCTV11" tvg-logo="" group-title="湖南电信IPTV",CCTV11
+http://example.com/rtp/239.76.252.251:9000
+#EXTINF:-1 tvg-id="CCTV12" tvg-logo="" group-title="湖南电信IPTV",CCTV12
+http://example.com/rtp/239.76.253.162:9000
+#EXTINF:-1 tvg-id="CCTV13" tvg-logo="" group-title="湖南电信IPTV",CCTV13
+http://example.com/rtp/239.76.253.93:9000
+#EXTINF:-1 tvg-id="CCTV14" tvg-logo="" group-title="湖南电信IPTV",CCTV14
+http://example.com/rtp/239.76.253.164:9000
+#EXTINF:-1 tvg-id="CCTV15" tvg-logo="" group-title="湖南电信IPTV",CCTV15
+http://example.com/rtp/239.76.252.252:9000
+#EXTINF:-1 tvg-id="CCTV16" tvg-logo="" group-title="湖南电信IPTV",CCTV16
+http://example.com/rtp/239.76.253.98:9000
+#EXTINF:-1 tvg-id="CCTV17" tvg-logo="" group-title="湖南电信IPTV",CCTV17
+http://example.com/rtp/239.76.252.238:9000
+#EXTINF:-1 tvg-id="CETV1" tvg-logo="" group-title="湖南电信IPTV",CETV1
+http://example.com/rtp/239.76.252.192:9000
+#EXTINF:-1 tvg-id="CETV4" tvg-logo="" group-title="湖南电信IPTV",CETV4
+http://example.com/rtp/239.76.252.254:9000
+#EXTINF:-1 tvg-id="CETV早期教育" tvg-logo="" group-title="湖南电信IPTV",CETV早期教育
+http://example.com/rtp/239.76.254.202:9000
+#EXTINF:-1 tvg-id="CCTV4K" tvg-logo="" group-title="湖南电信IPTV",CCTV4K
+http://example.com/rtp/239.76.254.64:9000
+#EXTINF:-1 tvg-id="CCTV4K" tvg-logo="" group-title="湖南电信IPTV",CCTV4K
+http://example.com/rtp/239.76.254.101:9000
+#EXTINF:-1 tvg-id="CCTV4K" tvg-logo="" group-title="湖南电信IPTV",CCTV4K
+http://example.com/rtp/239.76.254.64:9000
+#EXTINF:-1 tvg-id="CCTV16 4K" tvg-logo="" group-title="湖南电信IPTV",CCTV16 4K
+http://example.com/rtp/239.76.254.200:9000
+#EXTINF:-1 tvg-id="CCTV16 4K" tvg-logo="" group-title="湖南电信IPTV",CCTV16 4K
+http://example.com/rtp/239.76.253.230:9000
+#EXTINF:-1 tvg-id="北京卫视4K" tvg-logo="" group-title="湖南电信IPTV",北京卫视4K
+http://example.com/rtp/239.76.253.150:9000
+#EXTINF:-1 tvg-id="东方卫视4K" tvg-logo="" group-title="湖南电信IPTV",东方卫视4K
+http://example.com/rtp/239.76.254.224:9000
+#EXTINF:-1 tvg-id="东方卫视4K" tvg-logo="" group-title="湖南电信IPTV",东方卫视4K
+http://example.com/rtp/239.76.254.226:9000
+#EXTINF:-1 tvg-id="广东卫视4K" tvg-logo="" group-title="湖南电信IPTV",广东卫视4K
+http://example.com/rtp/239.76.254.138:9000
+#EXTINF:-1 tvg-id="深圳卫视4K" tvg-logo="" group-title="湖南电信IPTV",深圳卫视4K
+http://example.com/rtp/239.76.254.137:9000
+#EXTINF:-1 tvg-id="湖南卫视4K" tvg-logo="" group-title="湖南电信IPTV",湖南卫视4K
+http://example.com/rtp/239.76.253.214:9000
+#EXTINF:-1 tvg-id="湖南卫视4K" tvg-logo="" group-title="湖南电信IPTV",湖南卫视4K
+http://example.com/rtp/239.76.253.100:9000
+#EXTINF:-1 tvg-id="湖南卫视4K" tvg-logo="" group-title="湖南电信IPTV",湖南卫视4K
+http://example.com/rtp/239.76.253.224:9000
+#EXTINF:-1 tvg-id="湖南卫视4K" tvg-logo="" group-title="湖南电信IPTV",湖南卫视4K
+http://example.com/rtp/239.76.254.136:9000
+#EXTINF:-1 tvg-id="湖南卫视4K" tvg-logo="" group-title="湖南电信IPTV",湖南卫视4K
+http://example.com/rtp/239.76.253.62:9000
+#EXTINF:-1 tvg-id="山东卫视4K" tvg-logo="" group-title="湖南电信IPTV",山东卫视4K
+http://example.com/rtp/239.76.254.228:9000
+#EXTINF:-1 tvg-id="山东卫视4K" tvg-logo="" group-title="湖南电信IPTV",山东卫视4K
+http://example.com/rtp/239.76.254.230:9000
+#EXTINF:-1 tvg-id="四川卫视4K" tvg-logo="" group-title="湖南电信IPTV",四川卫视4K
+http://example.com/rtp/239.76.254.234:9000
+#EXTINF:-1 tvg-id="四川卫视4K" tvg-logo="" group-title="湖南电信IPTV",四川卫视4K
+http://example.com/rtp/239.76.254.232:9000
+#EXTINF:-1 tvg-id="浙江卫视4K" tvg-logo="" group-title="湖南电信IPTV",浙江卫视4K
+http://example.com/rtp/239.76.254.222:9000
+#EXTINF:-1 tvg-id="浙江卫视4K" tvg-logo="" group-title="湖南电信IPTV",浙江卫视4K
+http://example.com/rtp/239.76.254.220:9000
+#EXTINF:-1 tvg-id="江苏卫视4K" tvg-logo="" group-title="湖南电信IPTV",江苏卫视4K
+http://example.com/rtp/239.76.254.216:9000
+#EXTINF:-1 tvg-id="江苏卫视4K" tvg-logo="" group-title="湖南电信IPTV",江苏卫视4K
+http://example.com/rtp/239.76.254.218:9000
+#EXTINF:-1 tvg-id="欢笑剧场4K" tvg-logo="" group-title="湖南电信IPTV",欢笑剧场4K
+http://example.com/rtp/239.76.254.66:9000
+#EXTINF:-1 tvg-id="欢笑剧场4K" tvg-logo="" group-title="湖南电信IPTV",欢笑剧场4K
+http://example.com/rtp/239.76.253.43:9000
+#EXTINF:-1 tvg-id="CGTN" tvg-logo="" group-title="湖南电信IPTV",CGTN
+http://example.com/rtp/239.76.252.66:9000
+#EXTINF:-1 tvg-id="CGTN纪录" tvg-logo="" group-title="湖南电信IPTV",CGTN纪录
+http://example.com/rtp/239.76.252.67:9000
+#EXTINF:-1 tvg-id="CGTN阿语" tvg-logo="" group-title="湖南电信IPTV",CGTN阿语
+http://example.com/rtp/239.76.253.97:9000
+#EXTINF:-1 tvg-id="CGTN俄语" tvg-logo="" group-title="湖南电信IPTV",CGTN俄语
+http://example.com/rtp/239.76.253.86:9000
+#EXTINF:-1 tvg-id="CGTN西语" tvg-logo="" group-title="湖南电信IPTV",CGTN西语
+http://example.com/rtp/239.76.253.88:9000
+#EXTINF:-1 tvg-id="CGTN法语" tvg-logo="" group-title="湖南电信IPTV",CGTN法语
+http://example.com/rtp/239.76.253.87:9000
+#EXTINF:-1 tvg-id="CHC影迷电影" tvg-logo="" group-title="湖南电信IPTV",CHC影迷电影
+http://example.com/rtp/239.76.252.242:9000
+#EXTINF:-1 tvg-id="CHC家庭影院" tvg-logo="" group-title="湖南电信IPTV",CHC家庭影院
+http://example.com/rtp/239.76.252.241:9000
+#EXTINF:-1 tvg-id="CHC动作电影" tvg-logo="" group-title="湖南电信IPTV",CHC动作电影
+http://example.com/rtp/239.76.252.243:9000
+#EXTINF:-1 tvg-id="第一剧场" tvg-logo="" group-title="湖南电信IPTV",第一剧场
+http://example.com/rtp/239.76.254.49:9000
+#EXTINF:-1 tvg-id="风云剧场" tvg-logo="" group-title="湖南电信IPTV",风云剧场
+http://example.com/rtp/239.76.254.50:9000
+#EXTINF:-1 tvg-id="风云足球" tvg-logo="" group-title="湖南电信IPTV",风云足球
+http://example.com/rtp/239.76.254.52:9000
+#EXTINF:-1 tvg-id="风云音乐" tvg-logo="" group-title="湖南电信IPTV",风云音乐
+http://example.com/rtp/239.76.254.51:9000
+#EXTINF:-1 tvg-id="世界地理" tvg-logo="" group-title="湖南电信IPTV",世界地理
+http://example.com/rtp/239.76.254.57:9000
+#EXTINF:-1 tvg-id="电视指南" tvg-logo="" group-title="湖南电信IPTV",电视指南
+http://example.com/rtp/239.76.254.61:9000
+#EXTINF:-1 tvg-id="怀旧剧场" tvg-logo="" group-title="湖南电信IPTV",怀旧剧场
+http://example.com/rtp/239.76.254.53:9000
+#EXTINF:-1 tvg-id="兵器科技" tvg-logo="" group-title="湖南电信IPTV",兵器科技
+http://example.com/rtp/239.76.254.59:9000
+#EXTINF:-1 tvg-id="女性时尚" tvg-logo="" group-title="湖南电信IPTV",女性时尚
+http://example.com/rtp/239.76.254.55:9000
+#EXTINF:-1 tvg-id="高尔夫网球" tvg-logo="" group-title="湖南电信IPTV",高尔夫网球
+http://example.com/rtp/239.76.254.62:9000
+#EXTINF:-1 tvg-id="央视台球" tvg-logo="" group-title="湖南电信IPTV",央视台球
+http://example.com/rtp/239.76.254.58:9000
+#EXTINF:-1 tvg-id="央视文化精品" tvg-logo="" group-title="湖南电信IPTV",央视文化精品
+http://example.com/rtp/239.76.254.56:9000
+#EXTINF:-1 tvg-id="梨园频道" tvg-logo="" group-title="湖南电信IPTV",梨园频道
+http://example.com/rtp/239.76.252.179:9000
+#EXTINF:-1 tvg-id="天元围棋" tvg-logo="" group-title="湖南电信IPTV",天元围棋
+http://example.com/rtp/239.76.253.2:9000
+#EXTINF:-1 tvg-id="法治天地" tvg-logo="" group-title="湖南电信IPTV",法治天地
+http://example.com/rtp/239.76.254.67:9000
+#EXTINF:-1 tvg-id="游戏风云" tvg-logo="" group-title="湖南电信IPTV",游戏风云
+http://example.com/rtp/239.76.254.71:9000
+#EXTINF:-1 tvg-id="茶频道" tvg-logo="" group-title="湖南电信IPTV",茶频道
+http://example.com/rtp/239.76.252.239:9000
+#EXTINF:-1 tvg-id="金色学堂" tvg-logo="" group-title="湖南电信IPTV",金色学堂
+http://example.com/rtp/239.76.254.75:9000
+#EXTINF:-1 tvg-id="武术世界" tvg-logo="" group-title="湖南电信IPTV",武术世界
+http://example.com/rtp/239.76.252.181:9000
+#EXTINF:-1 tvg-id="金鹰纪实" tvg-logo="" group-title="湖南电信IPTV",金鹰纪实
+http://example.com/rtp/239.76.253.110:9000
+#EXTINF:-1 tvg-id="金鹰纪实" tvg-logo="" group-title="湖南电信IPTV",金鹰纪实
+http://example.com/rtp/239.76.252.122:9000
+#EXTINF:-1 tvg-id="文物宝库" tvg-logo="" group-title="湖南电信IPTV",文物宝库
+http://example.com/rtp/239.76.252.180:9000
+#EXTINF:-1 tvg-id="快乐垂钓" tvg-logo="" group-title="湖南电信IPTV",快乐垂钓
+http://example.com/rtp/239.76.252.127:9000
+#EXTINF:-1 tvg-id="快乐垂钓" tvg-logo="" group-title="湖南电信IPTV",快乐垂钓
+http://example.com/rtp/239.76.253.5:9000
+#EXTINF:-1 tvg-id="生活时尚" tvg-logo="" group-title="湖南电信IPTV",生活时尚
+http://example.com/rtp/239.76.254.73:9000
+#EXTINF:-1 tvg-id="中国天气" tvg-logo="" group-title="湖南电信IPTV",中国天气
+http://example.com/rtp/239.76.253.61:9000
+#EXTINF:-1 tvg-id="乐游" tvg-logo="" group-title="湖南电信IPTV",乐游
+http://example.com/rtp/239.76.254.68:9000
+#EXTINF:-1 tvg-id="动漫秀场" tvg-logo="" group-title="湖南电信IPTV",动漫秀场
+http://example.com/rtp/239.76.254.70:9000
+#EXTINF:-1 tvg-id="重庆卫视" tvg-logo="" group-title="湖南电信IPTV",重庆卫视
+http://example.com/rtp/239.76.253.92:9000
+#EXTINF:-1 tvg-id="江苏卫视" tvg-logo="" group-title="湖南电信IPTV",江苏卫视
+http://example.com/rtp/239.76.253.181:9000
+#EXTINF:-1 tvg-id="浙江卫视" tvg-logo="" group-title="湖南电信IPTV",浙江卫视
+http://example.com/rtp/239.76.253.182:9000
+#EXTINF:-1 tvg-id="东方卫视" tvg-logo="" group-title="湖南电信IPTV",东方卫视
+http://example.com/rtp/239.76.253.186:9000
+#EXTINF:-1 tvg-id="深圳卫视" tvg-logo="" group-title="湖南电信IPTV",深圳卫视
+http://example.com/rtp/239.76.253.188:9000
+#EXTINF:-1 tvg-id="北京卫视" tvg-logo="" group-title="湖南电信IPTV",北京卫视
+http://example.com/rtp/239.76.253.184:9000
+#EXTINF:-1 tvg-id="山东卫视" tvg-logo="" group-title="湖南电信IPTV",山东卫视
+http://example.com/rtp/239.76.253.195:9000
+#EXTINF:-1 tvg-id="天津卫视" tvg-logo="" group-title="湖南电信IPTV",天津卫视
+http://example.com/rtp/239.76.253.185:9000
+#EXTINF:-1 tvg-id="贵州卫视" tvg-logo="" group-title="湖南电信IPTV",贵州卫视
+http://example.com/rtp/239.76.252.198:9000
+#EXTINF:-1 tvg-id="四川卫视" tvg-logo="" group-title="湖南电信IPTV",四川卫视
+http://example.com/rtp/239.76.253.91:9000
+#EXTINF:-1 tvg-id="云南卫视" tvg-logo="" group-title="湖南电信IPTV",云南卫视
+http://example.com/rtp/239.76.254.60:9000
+#EXTINF:-1 tvg-id="广西卫视" tvg-logo="" group-title="湖南电信IPTV",广西卫视
+http://example.com/rtp/239.76.254.54:9000
+#EXTINF:-1 tvg-id="黑龙江卫视" tvg-logo="" group-title="湖南电信IPTV",黑龙江卫视
+http://example.com/rtp/239.76.253.200:9000
+#EXTINF:-1 tvg-id="安徽卫视" tvg-logo="" group-title="湖南电信IPTV",安徽卫视
+http://example.com/rtp/239.76.252.196:9000
+#EXTINF:-1 tvg-id="江西卫视" tvg-logo="" group-title="湖南电信IPTV",江西卫视
+http://example.com/rtp/239.76.252.225:9000
+#EXTINF:-1 tvg-id="湖北卫视" tvg-logo="" group-title="湖南电信IPTV",湖北卫视
+http://example.com/rtp/239.76.253.193:9000
+#EXTINF:-1 tvg-id="旅游卫视" tvg-logo="" group-title="湖南电信IPTV",旅游卫视
+http://example.com/rtp/239.76.253.203:9000
+#EXTINF:-1 tvg-id="陕西卫视" tvg-logo="" group-title="湖南电信IPTV",陕西卫视
+http://example.com/rtp/239.76.254.76:9000
+#EXTINF:-1 tvg-id="东南卫视" tvg-logo="" group-title="湖南电信IPTV",东南卫视
+http://example.com/rtp/239.76.252.190:9000
+#EXTINF:-1 tvg-id="吉林卫视" tvg-logo="" group-title="湖南电信IPTV",吉林卫视
+http://example.com/rtp/239.76.253.201:9000
+#EXTINF:-1 tvg-id="辽宁卫视" tvg-logo="" group-title="湖南电信IPTV",辽宁卫视
+http://example.com/rtp/239.76.252.197:9000
+#EXTINF:-1 tvg-id="湖南卫视" tvg-logo="" group-title="湖南电信IPTV",湖南卫视
+http://example.com/rtp/239.76.252.115:9000
+#EXTINF:-1 tvg-id="湖南卫视" tvg-logo="" group-title="湖南电信IPTV",湖南卫视
+http://example.com/rtp/239.76.253.101:9000
+#EXTINF:-1 tvg-id="广东卫视" tvg-logo="" group-title="湖南电信IPTV",广东卫视
+http://example.com/rtp/239.76.252.189:9000
+#EXTINF:-1 tvg-id="河南卫视" tvg-logo="" group-title="湖南电信IPTV",河南卫视
+http://example.com/rtp/239.76.253.202:9000
+#EXTINF:-1 tvg-id="河北卫视" tvg-logo="" group-title="湖南电信IPTV",河北卫视
+http://example.com/rtp/239.76.252.199:9000
+#EXTINF:-1 tvg-id="宁夏卫视" tvg-logo="" group-title="湖南电信IPTV",宁夏卫视
+http://example.com/rtp/239.76.252.107:9000
+#EXTINF:-1 tvg-id="甘肃卫视" tvg-logo="" group-title="湖南电信IPTV",甘肃卫视
+http://example.com/rtp/239.76.253.94:9000
+#EXTINF:-1 tvg-id="青海卫视" tvg-logo="" group-title="湖南电信IPTV",青海卫视
+http://example.com/rtp/239.76.254.132:9000
+#EXTINF:-1 tvg-id="新疆卫视" tvg-logo="" group-title="湖南电信IPTV",新疆卫视
+http://example.com/rtp/239.76.252.109:9000
+#EXTINF:-1 tvg-id="西藏卫视" tvg-logo="" group-title="湖南电信IPTV",西藏卫视
+http://example.com/rtp/239.76.252.108:9000
+#EXTINF:-1 tvg-id="兵团卫视" tvg-logo="" group-title="湖南电信IPTV",兵团卫视
+http://example.com/rtp/239.76.252.232:9000
+#EXTINF:-1 tvg-id="三沙卫视" tvg-logo="" group-title="湖南电信IPTV",三沙卫视
+http://example.com/rtp/239.76.253.74:9000
+#EXTINF:-1 tvg-id="金鹰卡通" tvg-logo="" group-title="湖南电信IPTV",金鹰卡通
+http://example.com/rtp/239.76.252.120:9000
+#EXTINF:-1 tvg-id="金鹰卡通" tvg-logo="" group-title="湖南电信IPTV",金鹰卡通
+http://example.com/rtp/239.76.253.107:9000
+#EXTINF:-1 tvg-id="卡酷少儿" tvg-logo="" group-title="湖南电信IPTV",卡酷少儿
+http://example.com/rtp/239.76.254.81:9000
+#EXTINF:-1 tvg-id="凤凰中文" tvg-logo="" group-title="湖南电信IPTV",凤凰中文
+http://example.com/rtp/239.76.253.135:9000
+#EXTINF:-1 tvg-id="凤凰资讯" tvg-logo="" group-title="湖南电信IPTV",凤凰资讯
+http://example.com/rtp/239.76.253.134:9000
+#EXTINF:-1 tvg-id="北京纪实科教" tvg-logo="" group-title="湖南电信IPTV",北京纪实科教
+http://example.com/rtp/239.76.254.65:9000
+#EXTINF:-1 tvg-id="东方财经" tvg-logo="" group-title="湖南电信IPTV",东方财经
+http://example.com/rtp/239.76.254.69:9000
+#EXTINF:-1 tvg-id="都市剧场" tvg-logo="" group-title="湖南电信IPTV",都市剧场
+http://example.com/rtp/239.76.254.74:9000
+#EXTINF:-1 tvg-id="湖南都市" tvg-logo="" group-title="湖南电信IPTV",湖南都市
+http://example.com/rtp/239.76.252.117:9000
+#EXTINF:-1 tvg-id="湖南都市" tvg-logo="" group-title="湖南电信IPTV",湖南都市
+http://example.com/rtp/239.76.253.104:9000
+#EXTINF:-1 tvg-id="湖南经视" tvg-logo="" group-title="湖南电信IPTV",湖南经视
+http://example.com/rtp/239.76.252.116:9000
+#EXTINF:-1 tvg-id="湖南经视" tvg-logo="" group-title="湖南电信IPTV",湖南经视
+http://example.com/rtp/239.76.253.103:9000
+#EXTINF:-1 tvg-id="湖南爱晚" tvg-logo="" group-title="湖南电信IPTV",湖南爱晚
+http://example.com/rtp/239.76.252.123:9000
+#EXTINF:-1 tvg-id="湖南爱晚" tvg-logo="" group-title="湖南电信IPTV",湖南爱晚
+http://example.com/rtp/239.76.253.109:9000
+#EXTINF:-1 tvg-id="湖南电影" tvg-logo="" group-title="湖南电信IPTV",湖南电影
+http://example.com/rtp/239.76.252.119:9000
+#EXTINF:-1 tvg-id="湖南电影" tvg-logo="" group-title="湖南电信IPTV",湖南电影
+http://example.com/rtp/239.76.253.106:9000
+#EXTINF:-1 tvg-id="湖南电视剧" tvg-logo="" group-title="湖南电信IPTV",湖南电视剧
+http://example.com/rtp/239.76.252.118:9000
+#EXTINF:-1 tvg-id="湖南娱乐" tvg-logo="" group-title="湖南电信IPTV",湖南娱乐
+http://example.com/rtp/239.76.253.105:9000
+#EXTINF:-1 tvg-id="湖南娱乐" tvg-logo="" group-title="湖南电信IPTV",湖南娱乐
+http://example.com/rtp/239.76.252.121:9000
+#EXTINF:-1 tvg-id="湖南教育" tvg-logo="" group-title="湖南电信IPTV",湖南教育
+http://example.com/rtp/239.76.252.233:9000
+#EXTINF:-1 tvg-id="湖南国际" tvg-logo="" group-title="湖南电信IPTV",湖南国际
+http://example.com/rtp/239.76.252.240:9000
+#EXTINF:-1 tvg-id="湖南国际" tvg-logo="" group-title="湖南电信IPTV",湖南国际
+http://example.com/rtp/239.76.252.124:9000
+#EXTINF:-1 tvg-id="湖南国际" tvg-logo="" group-title="湖南电信IPTV",湖南国际
+http://example.com/rtp/239.76.253.102:9000
+#EXTINF:-1 tvg-id="长沙综合" tvg-logo="" group-title="湖南电信IPTV",长沙综合
+http://example.com/rtp/239.76.253.121:9000
+#EXTINF:-1 tvg-id="长沙政法" tvg-logo="" group-title="湖南电信IPTV",长沙政法
+http://example.com/rtp/239.76.253.122:9000
+#EXTINF:-1 tvg-id="湘西文化旅游" tvg-logo="" group-title="湖南电信IPTV",湘西文化旅游
+http://example.com/rtp/239.76.252.209:9000
+#EXTINF:-1 tvg-id="湘西综合" tvg-logo="" group-title="湖南电信IPTV",湘西综合
+http://example.com/rtp/239.76.252.208:9000
+#EXTINF:-1 tvg-id="张家界综合" tvg-logo="" group-title="湖南电信IPTV",张家界综合
+http://example.com/rtp/239.76.252.234:9000
+#EXTINF:-1 tvg-id="张家界公共" tvg-logo="" group-title="湖南电信IPTV",张家界公共
+http://example.com/rtp/239.76.252.235:9000
+#EXTINF:-1 tvg-id="郴州综合" tvg-logo="" group-title="湖南电信IPTV",郴州综合
+http://example.com/rtp/239.76.253.75:9000
+#EXTINF:-1 tvg-id="芷江电视台" tvg-logo="" group-title="湖南电信IPTV",芷江电视台
+http://example.com/rtp/239.76.253.67:9000
+#EXTINF:-1 tvg-id="临武综合" tvg-logo="" group-title="湖南电信IPTV",临武综合
+http://example.com/rtp/239.76.253.69:9000
+#EXTINF:-1 tvg-id="桂东融媒" tvg-logo="" group-title="湖南电信IPTV",桂东融媒
+http://example.com/rtp/239.76.253.231:9000
+#EXTINF:-1 tvg-id="湖南九画面" tvg-logo="" group-title="湖南电信IPTV",湖南九画面
+http://example.com/rtp/239.76.252.131:9000

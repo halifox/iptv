@@ -65,7 +65,7 @@ flutter:
   uses-material-design: true
 
   assets:
-    - channels.m3u
+    - assets/playlist.m3u
 
   # To add assets to your application, add an assets section, like this:
   # assets:
@@ -97,7 +97,17 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# dart run flutter_launcher_icons
 flutter_launcher_icons:
   android: true
   ios: true
+  web:
+    generate: true
+  windows:
+    generate: true
+  macos:
+    generate: true
+  linux:
+    generate: true
   image_path: "assets/icon/app_icon.png"

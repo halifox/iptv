@@ -7,7 +7,7 @@ import 'package:iptv/features/channels/domain/iptv_channel.dart';
 import 'package:iptv/shared/application/shared_preferences_provider.dart';
 
 final channelListProvider = FutureProvider<List<IptvChannel>>((ref) async {
-  final content = await rootBundle.loadString('channels.m3u');
+  final content = await rootBundle.loadString('assets/playlist.m3u');
   return const M3uParser().parse(content: content);
 });
 
