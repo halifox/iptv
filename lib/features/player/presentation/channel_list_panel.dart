@@ -32,9 +32,7 @@ class ChannelListPanel extends HookConsumerWidget {
         CupertinoColors.label;
 
     return GlassContainer(
-      useOwnLayer: true,
       width: 200,
-      quality: .premium,
       shape: const LiquidRoundedSuperellipse(borderRadius: 26),
       child: ShaderMask(
         shaderCallback: (Rect bounds) {
@@ -62,8 +60,6 @@ class ChannelListPanel extends HookConsumerWidget {
                 duration: const Duration(milliseconds: 360),
                 curve: Curves.easeOutBack,
                 child: GlassContainer(
-                  useOwnLayer: true,
-                  quality: .premium,
                   height: tileHeight - indicatorInset * 2,
                   allowElevation: true,
                   glowIntensity: 0.7,

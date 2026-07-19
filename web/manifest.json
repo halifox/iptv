@@ -1,6 +1,6 @@
 {
-    "name": "iptv",
-    "short_name": "iptv",
+    "name": "IPTV",
+    "short_name": "IPTV",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

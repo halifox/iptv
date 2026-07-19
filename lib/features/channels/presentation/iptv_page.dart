@@ -20,7 +20,6 @@ class IptvPage extends HookConsumerWidget {
           color: CupertinoColors.black,
           child: Center(
             child: GlassProgressIndicator.circular(
-              useOwnLayer: true,
               size: 28,
             ),
           ),
@@ -62,7 +61,6 @@ class FullScreenLoadError extends StatelessWidget {
         color: CupertinoColors.black,
         child: Center(
           child: GlassContainer(
-            useOwnLayer: true,
             padding: const EdgeInsets.all(20),
             child: Column(
               mainAxisSize: MainAxisSize.min,

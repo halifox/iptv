@@ -148,21 +148,18 @@ class PlayerControlsOverlay extends HookConsumerWidget {
             visible: overlayState.value == PlayerOverlayState.controls,
             hiddenOffset: const Offset(0, 1),
             child: GlassContainer(
-              useOwnLayer: true,
               shape: const LiquidRoundedSuperellipse(borderRadius: 44),
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
               child: Row(
                 spacing: 8,
                 children: [
                   GlassIconButton(
-                    useOwnLayer: true,
                     icon: const Icon(CupertinoIcons.backward_end),
                     onPressed: () => selectChannel(
                       index: (channelIndex - 1) % channels.length,
                     ),
                   ),
                   GlassIconButton(
-                    useOwnLayer: true,
                     icon: Icon(
                       playback.playing
                           ? CupertinoIcons.pause
@@ -174,7 +171,6 @@ class PlayerControlsOverlay extends HookConsumerWidget {
                     },
                   ),
                   GlassIconButton(
-                    useOwnLayer: true,
                     icon: const Icon(CupertinoIcons.forward_end),
                     onPressed: () => selectChannel(
                       index: (channelIndex + 1) % channels.length,
@@ -199,7 +195,6 @@ class PlayerControlsOverlay extends HookConsumerWidget {
                         SizedBox(
                           width: 190,
                           child: GlassSlider(
-                            useOwnLayer: true,
                             value: playback.volume.clamp(0, 100).toDouble(),
                             min: 0,
                             max: 100,
@@ -223,13 +218,11 @@ class PlayerControlsOverlay extends HookConsumerWidget {
                   ),
                   const Spacer(),
                   GlassIconButton(
-                    useOwnLayer: true,
                     icon: const Icon(CupertinoIcons.list_bullet),
                     onPressed: () =>
                         openPanel(panel: PlayerOverlayState.channels),
                   ),
                   GlassIconButton(
-                    useOwnLayer: true,
                     icon: const Icon(CupertinoIcons.settings),
                     onPressed: () =>
                         openPanel(panel: PlayerOverlayState.settings),
@@ -322,10 +315,8 @@ class ChannelIdentity extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GlassContainer(
-      useOwnLayer: true,
       height: 44,
       padding: .symmetric(horizontal: 16),
-      quality: .premium,
       alignment: .center,
       shape: const LiquidRoundedSuperellipse(borderRadius: 44),
       child: Text(

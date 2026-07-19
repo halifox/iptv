@@ -32,8 +32,6 @@ class PlayerSettingsPanel extends HookConsumerWidget {
 
     return GlassContainer(
       width: 300,
-      useOwnLayer: true,
-      quality: .premium,
       margin: EdgeInsets.zero,
       shape: const LiquidRoundedSuperellipse(borderRadius: 26),
       child: SingleChildScrollView(
@@ -166,7 +164,6 @@ class PlayerSettingsPanel extends HookConsumerWidget {
               child: GlassChip(
                 label: '恢复默认设置',
                 icon: const Icon(CupertinoIcons.arrow_counterclockwise),
-                useOwnLayer: true,
                 onTap: settingsAreDefault ? null : notifier.resetSettings,
               ),
             ),
@@ -215,8 +212,6 @@ class SettingsChoiceSection<T> extends StatelessWidget {
                   selectedColor: CupertinoColors.activeBlue.withValues(
                     alpha: 0.42,
                   ),
-                  useOwnLayer: true,
-                  quality: .minimal,
                   onTap: onSelected == null
                       ? null
                       : () => onSelected!(value),
@@ -259,8 +254,6 @@ class SettingsAdjustmentSection extends StatelessWidget {
       children: [
         SettingsSectionTitle(title: title, value: value),
         GlassSlider(
-          useOwnLayer: true,
-          quality: .premium,
           value: sliderValue,
           min: min,
           max: max,

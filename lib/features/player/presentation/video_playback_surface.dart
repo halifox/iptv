@@ -47,7 +47,6 @@ class VideoPlaybackSurface extends ConsumerWidget {
           if (videoState.buffering)
             const Center(
               child: GlassProgressIndicator.circular(
-                useOwnLayer: true,
                 size: 32,
                 strokeWidth: 3,
               ),
