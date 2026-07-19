@@ -32,7 +32,7 @@
 
 ```bash
 # 克隆仓库
-git clone <repository-url>
+git clone https://github.com/halifox/iptv.git
 cd iptv
 
 # 安装依赖
