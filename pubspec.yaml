@@ -41,6 +41,7 @@ dependencies:
   media_kit_video: ^2.0.1
   media_kit_libs_video: ^1.0.7
   flutter_launcher_icons: ^0.14.4
+  dio: ^5.9.2
 
 dev_dependencies:
   flutter_test:
@@ -63,9 +64,6 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
-
-  assets:
-    - assets/playlist.m3u
 
   # To add assets to your application, add an assets section, like this:
   # assets:

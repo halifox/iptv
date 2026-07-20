@@ -1,13 +1,22 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
+import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:iptv/features/channels/data/m3u_parser.dart';
 import 'package:iptv/features/channels/domain/iptv_channel.dart';
 import 'package:iptv/shared/application/shared_preferences_provider.dart';
 
+const playlistUrl =
+    'https://raw.githubusercontent.com/halifox/iptv/master/assets/playlist.m3u';
+
 final channelListProvider = FutureProvider<List<IptvChannel>>((ref) async {
-  final content = await rootBundle.loadString('assets/playlist.m3u');
+  final dio = Dio();
+  final response = await dio.get<String>(playlistUrl);
+  final content = response.data;
+  if (response.statusCode != 200 || content == null) {
+    throw Exception('无法获取频道列表（HTTP ${response.statusCode}）');
+  }
+
   return const M3uParser().parse(content: content);
 });
 
