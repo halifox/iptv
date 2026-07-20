@@ -9,6 +9,16 @@
 > [!IMPORTANT]
 > 本项目仅提供播放器实现与示例播放列表。请仅使用你拥有合法访问权限的播放源；频道内容及其版权归相应权利人所有。
 
+## 界面预览
+
+<div align="center">
+  <img src="screenshots/screenshot_5.webp" width="49%" />
+  <img src="screenshots/screenshot_1.webp" width="49%" />
+  <img src="screenshots/screenshot_2.webp" width="49%" />
+  <img src="screenshots/screenshot_3.webp" width="49%" />
+  <img src="screenshots/screenshot_4.webp" width="49%" />
+</div>
+
 ## 功能
 
 - 通过网络获取 M3U 频道列表
