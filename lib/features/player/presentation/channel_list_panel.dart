@@ -115,21 +115,18 @@ class ChannelListPanel extends HookConsumerWidget {
               itemBuilder: (context, index) {
                 final channel = channels[index];
                 final selected = index == channelIndex;
-                return Semantics(
-                  selected: selected,
-                  child: GlassListTile(
-                    title: Text(
-                      "#${(index + 1).toString().padLeft(3, '0')} ${channel.name}",
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    titleStyle: TextStyle(
-                      color: labelColor,
-                      fontSize: 16,
-                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                    ),
-                    onTap: () => onSelected(index),
+                return GlassListTile(
+                  title: Text(
+                    "#${(index + 1).toString().padLeft(3, '0')} ${channel.name}",
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
+                  titleStyle: TextStyle(
+                    color: labelColor,
+                    fontSize: 16,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                  ),
+                  onTap: () => onSelected(index),
                 );
               },
             ),
