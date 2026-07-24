@@ -38,6 +38,10 @@
 - 对应目标平台的 Flutter 开发环境
 - 可访问所配置播放源的网络连接
 
+### 配置频道
+
+在网络服务器上维护标准 M3U 格式的频道列表，并通过 `--dart-define="PLAYLIST_URL=播放列表地址"` 在编译时直接注入地址。未配置或传入空地址时，应用会显示配置错误。
+
 ### 获取并运行
 
 ```bash
@@ -48,10 +52,6 @@ flutter pub get
 
 flutter run --dart-define="PLAYLIST_URL=https://example.com/playlist.m3u"
 ```
-
-### 配置频道
-
-在网络服务器上维护标准 M3U 格式的频道列表，并通过 `--dart-define="PLAYLIST_URL=播放列表地址"` 在编译时直接注入地址。未配置或传入空地址时，应用会显示配置错误。
 
 ## 技术栈
 
