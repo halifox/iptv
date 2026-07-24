@@ -41,20 +41,17 @@
 ### 获取并运行
 
 ```bash
-# 克隆仓库
 git clone https://github.com/halifox/iptv.git
 cd iptv
 
-# 安装依赖
 flutter pub get
 
-# 运行应用
-flutter run
+flutter run --dart-define="PLAYLIST_URL=https://example.com/playlist.m3u"
 ```
 
 ### 配置频道
 
-在网络服务器上维护标准 M3U 格式的频道列表，并将其地址配置到 `lib/features/channels/application/channel_providers.dart` 的 `playlistUrl` 常量中。应用下次加载时会获取最新列表。
+在网络服务器上维护标准 M3U 格式的频道列表，并通过 `--dart-define="PLAYLIST_URL=播放列表地址"` 在编译时直接注入地址。未配置或传入空地址时，应用会显示配置错误。
 
 ## 技术栈
 

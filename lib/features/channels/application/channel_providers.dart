@@ -6,10 +6,12 @@ import 'package:iptv/features/channels/data/m3u_parser.dart';
 import 'package:iptv/features/channels/domain/iptv_channel.dart';
 import 'package:iptv/shared/application/shared_preferences_provider.dart';
 
-const playlistUrl =
-    'https://raw.githubusercontent.com/halifox/iptv/master/assets/playlist.m3u';
-
 final channelListProvider = FutureProvider<List<IptvChannel>>((ref) async {
+  const playlistUrl = String.fromEnvironment('PLAYLIST_URL');
+  if (playlistUrl.isEmpty) {
+    throw StateError('未配置 PLAYLIST_URL，请通过 --dart-define 注入播放列表地址');
+  }
+
   final dio = Dio();
   final response = await dio.get<String>(playlistUrl);
   final content = response.data;
@@ -21,18 +23,12 @@ final channelListProvider = FutureProvider<List<IptvChannel>>((ref) async {
 });
 
 class PlaybackPreferences {
-  const PlaybackPreferences({
-    this.channelIndex = 0,
-  });
+  const PlaybackPreferences({this.channelIndex = 0});
 
   final int channelIndex;
 
-  PlaybackPreferences copyWith({
-    int? channelIndex,
-  }) {
-    return PlaybackPreferences(
-      channelIndex: channelIndex ?? this.channelIndex,
-    );
+  PlaybackPreferences copyWith({int? channelIndex}) {
+    return PlaybackPreferences(channelIndex: channelIndex ?? this.channelIndex);
   }
 }
 
