@@ -43,7 +43,10 @@ class IptvPage extends HookConsumerWidget {
           color: CupertinoColors.black,
           child: GlassDialog(
             title: '频道加载失败',
-            message: error.toString(),
+            content: SizedBox(
+              height: 120,
+              child: SingleChildScrollView(child: Text(error.toString())),
+            ),
             actions: [
               GlassDialogAction(
                 label: '重新加载',
