@@ -11,12 +11,12 @@
 
 ## 界面预览
 
-<div align="center">
-  <img src="screenshots/screenshot_5.webp" width="49%" />
+<div>
   <img src="screenshots/screenshot_1.webp" width="49%" />
   <img src="screenshots/screenshot_2.webp" width="49%" />
   <img src="screenshots/screenshot_3.webp" width="49%" />
   <img src="screenshots/screenshot_4.webp" width="49%" />
+  <img src="screenshots/screenshot_5.webp" width="49%" />
 </div>
 
 ## 功能
