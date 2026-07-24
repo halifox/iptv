@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -56,26 +54,24 @@ class ChannelPlayer extends HookConsumerWidget {
     useEffect(() {
       final notifier = ref.read(playerSessionProvider.notifier);
       var canceled = false;
-      unawaited(
-        Future<void>(() {
-          if (!canceled) {
-            notifier.attach(player: player);
-          }
-        }),
-      );
+      Future(() {
+        if (!canceled) {
+          notifier.attach(player: player);
+        }
+      });
       final subscription = player.stream.error.listen((message) {
         debugPrint('ChannelPlayer media_kit: $message');
       });
       return () {
         canceled = true;
         notifier.detach(player: player);
-        unawaited(subscription.cancel());
-        unawaited(player.dispose());
+        subscription.cancel();
+        player.dispose();
       };
     }, [player]);
 
     useEffect(() {
-      unawaited(openCurrentSource(activePlayer: player, url: sourceUrl));
+      openCurrentSource(activePlayer: player, url: sourceUrl);
       return null;
     }, [player, sourceUrl]);
 

@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:iptv/features/channels/data/m3u_parser.dart';
@@ -51,6 +49,6 @@ class PlaybackPreferencesNotifier extends Notifier<PlaybackPreferences> {
   void select({required int channelIndex}) {
     state = state.copyWith(channelIndex: channelIndex);
     final preferences = ref.read(sharedPreferencesProvider);
-    unawaited(preferences.setInt(channelIndexKey, channelIndex));
+    preferences.setInt(channelIndexKey, channelIndex);
   }
 }

@@ -35,7 +35,7 @@ class ChannelListPanel extends HookConsumerWidget {
       width: 200,
       shape: const LiquidRoundedSuperellipse(borderRadius: 26),
       child: ShaderMask(
-        shaderCallback: (Rect bounds) {
+        shaderCallback: (bounds) {
           return const LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -52,8 +52,8 @@ class ChannelListPanel extends HookConsumerWidget {
         child: Stack(
           children: [
             if (hasSelection)
-              TweenAnimationBuilder<double>(
-                tween: Tween<double>(
+              TweenAnimationBuilder(
+                tween: Tween(
                   begin: channelIndex.toDouble(),
                   end: channelIndex.toDouble(),
                 ),

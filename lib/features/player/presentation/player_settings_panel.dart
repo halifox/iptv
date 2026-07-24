@@ -41,31 +41,30 @@ class PlayerSettingsPanel extends HookConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 22,
           children: [
-            SettingsChoiceSection<BoxFit>(
+            SettingsChoiceSection(
               title: '画面比例',
               values: const [BoxFit.contain, BoxFit.cover],
               selectedValue: session.videoFit,
-              labelBuilder: ({required BoxFit value}) =>
-                  videoFitLabel(fit: value),
+              labelBuilder: ({required value}) => videoFitLabel(fit: value),
               onSelected: (value) => notifier.setVideoFit(value: value),
             ),
-            SettingsChoiceSection<VideoTrack>(
+            SettingsChoiceSection(
               title: '视频轨',
               values: videoTracks,
               selectedValue: videoTrack,
-              labelBuilder: ({required VideoTrack value}) =>
+              labelBuilder: ({required value}) =>
                   videoTrackLabel(track: value),
               onSelected: (value) => notifier.setVideoTrack(value: value),
             ),
-            SettingsChoiceSection<AudioTrack>(
+            SettingsChoiceSection(
               title: '音频轨',
               values: audioTracks,
               selectedValue: audioTrack,
-              labelBuilder: ({required AudioTrack value}) =>
+              labelBuilder: ({required value}) =>
                   audioTrackLabel(track: value),
               onSelected: (value) => notifier.setAudioTrack(value: value),
             ),
-            SettingsChoiceSection<PlayerDecodeMode>(
+            SettingsChoiceSection(
               title: '解码方式',
               values: kIsWeb
                   ? const [PlayerDecodeMode.automatic]
@@ -73,7 +72,7 @@ class PlayerSettingsPanel extends HookConsumerWidget {
               selectedValue: kIsWeb
                   ? PlayerDecodeMode.automatic
                   : session.decodeMode,
-              labelBuilder: ({required PlayerDecodeMode value}) =>
+              labelBuilder: ({required value}) =>
                   kIsWeb ? '浏览器自动' : value.label,
               onSelected: kIsWeb
                   ? null

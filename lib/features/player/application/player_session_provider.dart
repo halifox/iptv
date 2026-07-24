@@ -114,7 +114,7 @@ class PlayerSessionNotifier extends Notifier<PlayerSessionState> {
 
   void cancelSubscriptions() {
     for (final subscription in subscriptions) {
-      unawaited(subscription.cancel());
+      subscription.cancel();
     }
     subscriptions.clear();
   }
@@ -122,7 +122,7 @@ class PlayerSessionNotifier extends Notifier<PlayerSessionState> {
   void togglePlayback() {
     final player = activePlayer;
     if (player != null) {
-      unawaited(player.playOrPause());
+      player.playOrPause();
     }
   }
 
@@ -130,7 +130,7 @@ class PlayerSessionNotifier extends Notifier<PlayerSessionState> {
     state = state.copyWith(volume: value);
     final player = activePlayer;
     if (player != null) {
-      unawaited(player.setVolume(value));
+      player.setVolume(value);
     }
   }
 
@@ -156,22 +156,22 @@ class PlayerSessionNotifier extends Notifier<PlayerSessionState> {
     );
     final player = activePlayer;
     if (player != null) {
-      unawaited(player.setVideoTrack(VideoTrack.auto()));
-      unawaited(player.setAudioTrack(AudioTrack.auto()));
+      player.setVideoTrack(VideoTrack.auto());
+      player.setAudioTrack(AudioTrack.auto());
     }
   }
 
   void setVideoTrack({required VideoTrack value}) {
     final player = activePlayer;
     if (player != null) {
-      unawaited(player.setVideoTrack(value));
+      player.setVideoTrack(value);
     }
   }
 
   void setAudioTrack({required AudioTrack value}) {
     final player = activePlayer;
     if (player != null) {
-      unawaited(player.setAudioTrack(value));
+      player.setAudioTrack(value);
     }
   }
 }

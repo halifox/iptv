@@ -136,7 +136,7 @@ class PlayerControlsOverlay extends HookConsumerWidget {
             hiddenOffset: const Offset(0, -1),
             child: GlassIconButton(
               icon: const Icon(CupertinoIcons.xmark),
-              onPressed: () => unawaited(SystemNavigator.pop()),
+              onPressed: SystemNavigator.pop,
             ),
           ),
         ),
@@ -286,7 +286,7 @@ class PlayerOverlayAnimatedSwitcher extends StatelessWidget {
           return FadeTransition(
             opacity: animation,
             child: SlideTransition(
-              position: Tween<Offset>(
+              position: Tween(
                 begin: hiddenOffset,
                 end: Offset.zero,
               ).animate(animation),
