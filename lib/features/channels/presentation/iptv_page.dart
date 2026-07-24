@@ -16,70 +16,41 @@ class IptvPage extends HookConsumerWidget {
       statusBarStyle: GlassStatusBarStyle.light,
       backgroundColor: CupertinoColors.black,
       body: channelsAsync.when(
-        loading: () => const ColoredBox(
-          color: CupertinoColors.black,
-          child: Center(
-            child: GlassProgressIndicator.circular(
-              size: 28,
-            ),
-          ),
-        ),
-        error: (error, stackTrace) => FullScreenLoadError(
-          message: error.toString(),
-          onRetry: () => ref.invalidate(channelListProvider),
-        ),
         data: (channels) {
           if (channels.isEmpty) {
-            return FullScreenLoadError(
-              message: '频道列表为空',
-              onRetry: () => ref.invalidate(channelListProvider),
+            return ColoredBox(
+              color: CupertinoColors.black,
+              child: GlassDialog(
+                title: '暂无频道',
+                message: '频道列表为空',
+                actions: [
+                  GlassDialogAction(
+                    label: '重新加载',
+                    isPrimary: true,
+                    onPressed: () => ref.invalidate(channelListProvider),
+                  ),
+                ],
+              ),
             );
           }
-          return const ChannelPlayer();
+          return ChannelPlayer(channels: channels);
         },
-      ),
-    );
-  }
-}
-
-class FullScreenLoadError extends StatelessWidget {
-  const FullScreenLoadError({
-    required this.message,
-    required this.onRetry,
-    super.key,
-  });
-
-  final String message;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onRetry,
-      child: ColoredBox(
-        color: CupertinoColors.black,
-        child: Center(
-          child: GlassContainer(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(CupertinoIcons.exclamationmark_triangle, size: 28),
-                const SizedBox(height: 10),
-                const Text('频道加载失败，点击重试'),
-                const SizedBox(height: 6),
-                Text(
-                  message,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: CupertinoColors.systemGrey2,
-                    fontSize: 12,
-                  ),
-                ),
-              ],
-            ),
+        loading: () => const ColoredBox(
+          color: CupertinoColors.black,
+          child: Center(child: GlassProgressIndicator.circular(size: 28)),
+        ),
+        error: (error, stackTrace) => ColoredBox(
+          color: CupertinoColors.black,
+          child: GlassDialog(
+            title: '频道加载失败',
+            message: error.toString(),
+            actions: [
+              GlassDialogAction(
+                label: '重新加载',
+                isPrimary: true,
+                onPressed: () => ref.invalidate(channelListProvider),
+              ),
+            ],
           ),
         ),
       ),

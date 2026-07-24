@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:iptv/features/channels/application/channel_providers.dart';
+import 'package:iptv/features/channels/domain/iptv_channel.dart';
 import 'package:iptv/features/player/application/player_session_provider.dart';
 import 'package:iptv/features/player/domain/player_settings.dart';
 import 'package:iptv/features/player/presentation/player_controls_overlay.dart';
@@ -12,11 +13,12 @@ import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
 class ChannelPlayer extends HookConsumerWidget {
-  const ChannelPlayer({super.key});
+  const ChannelPlayer({required this.channels, super.key});
+
+  final List<IptvChannel> channels;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final channels = ref.watch(channelListProvider).requireValue;
     final preferences = ref.watch(playbackPreferencesProvider);
     final channelIndex = preferences.channelIndex
         .clamp(0, channels.length - 1)
@@ -30,8 +32,7 @@ class ChannelPlayer extends HookConsumerWidget {
       () => VideoController(
         player,
         configuration: VideoControllerConfiguration(
-          enableHardwareAcceleration:
-              decodeMode == PlayerDecodeMode.automatic,
+          enableHardwareAcceleration: decodeMode == PlayerDecodeMode.automatic,
           hwdec: decodeMode == PlayerDecodeMode.software ? 'no' : null,
         ),
       ),
@@ -74,18 +75,14 @@ class ChannelPlayer extends HookConsumerWidget {
     }, [player]);
 
     useEffect(() {
-      unawaited(
-        openCurrentSource(activePlayer: player, url: sourceUrl),
-      );
+      unawaited(openCurrentSource(activePlayer: player, url: sourceUrl));
       return null;
     }, [player, sourceUrl]);
 
     return Stack(
       fit: StackFit.expand,
       children: [
-        VideoPlaybackSurface(
-          controller: controller,
-        ),
+        VideoPlaybackSurface(controller: controller),
         const PlayerControlsOverlay(),
       ],
     );
