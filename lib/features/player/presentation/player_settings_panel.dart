@@ -64,7 +64,7 @@ class PlayerSettingsPanel extends HookConsumerWidget {
                   audioTrackLabel(track: value),
               onSelected: (value) => notifier.setAudioTrack(value: value),
             ),
-            SettingsChoiceSection(
+            SettingsChoiceSection<PlayerDecodeMode>(
               title: '解码方式',
               values: kIsWeb
                   ? const [PlayerDecodeMode.automatic]
